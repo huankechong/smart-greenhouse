@@ -22,21 +22,13 @@ plate_l = trimesh.load(BASE)
 plate_r = trimesh.load(BASE_R)
 plate_all = trimesh.util.concatenate([plate_l, plate_r])
 
-# ==== 1L 打包桶【2026-10-23 到货实测·领导量具】—— 期望高度由此推导 ====
-# 实测: 桶底直径 105 / 桶口内径 120 / 桶口外径 124
-# 商品页原标"上径 136 / 底径 106"是含提手凸缘的最大外径, 桶本体口沿外径只有 124
-BUCKET_BOT_OD = 105.0
-BUCKET_MOUTH_ID = 120.0
-BUCKET_MOUTH_OD = 124.0
-BUCKET_WALL = (BUCKET_MOUTH_OD - BUCKET_MOUTH_ID) / 2     # 2.0 侧壁厚(实测推算)
-BUCKET_BOT_T = 2.0          # 桶底厚【未实测, 暂按侧壁厚推算】
-BUCKET_H = 127.0            # 桶身高 [2026-10-23 实测 127]
-BUCKET_LIP_OD = 132.0        # 桶口最外侧（加强翻边外缘）[实测]
+# ==== 实物尺寸：全部来自 dims.py（唯一真相源，2026-12-06 起）====
+# 以前这里自己定义过 BUCKET_MOUTH_OD=124，而 build_assembly.py 里同名变量=132（翻边外径）——
+# 同名反义。现在统一：RIM=口沿 124，LIP=翻边 132，见 dims.py 顶部说明。
+sys.path.insert(0, ".")
+from dims import *          # noqa: F401,F403
+import dims as D            # 用 D.xxx 显式引用更清楚
 LID_SKIRT_H = 6.0           # 裙边高（套翻边）—— 与 p10_tank_lid.py 一致
-TANK_FLOOR_Z = 3.0          # 底盘圆槽槽底 z
-TANK_SLOT_D = BUCKET_BOT_OD + 2                           # 圆槽直径 107
-BUCKET_MOUTH_Z = TANK_FLOOR_Z + BUCKET_H                 # 桶口沿 z = 123
-WATER_Z = TANK_FLOOR_Z + BUCKET_BOT_T                    # 桶内底 z = 5.0
 
 # 每件应该坐的高度: (槽底 z, 说明)
 EXPECT = {

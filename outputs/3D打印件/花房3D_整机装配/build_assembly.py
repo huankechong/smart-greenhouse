@@ -186,24 +186,19 @@ for i in range(7):
 
 # ---------- 4. 水箱：1L 打包桶（圆台）+ 3D 替换盖 + P52 浮球（AR08 圆桶化）----------
 TANK = (85.0, 32.0)
-# ★ 1L 打包桶【2026-10-23 到货实测·领导量具】底 φ105 / 口内 φ120 / 桶身口沿 φ124 / 桶口最外侧 φ132
-#   桶口有加强翻边（从 124 再外凸 4mm 到 132）→ 盖板压翻边顶面、裙边套 132
-BUCKET_BOT_OD, BUCKET_MOUTH_ID, BUCKET_MOUTH_OD = 105.0, 120.0, 132.0
-BUCKET_H = 127.0              # 桶身高 [实测 127]
-#   BUCKET_MOUTH_OD = 桶口【最外侧】= 加强翻边外径 132（实测）
-#   桶身口沿外径 = 124（壁厚 = (124-120)/2 = 2）—— 翻边从 124 再外凸 4 到 132
-#   桶高 127（实测）→ 桶口沿 z = 槽底3 + 127 = 130
-BUCKET_RIM_OD = 124.0           # 桶身口沿外径（翻边根部）
-BUCKET_LIP_H = 6.0              # 加强翻边高度 [待实测] —— 裙边高必须 <= 它
-BUCKET_WALL = (BUCKET_RIM_OD - BUCKET_MOUTH_ID) / 2           # 2.0 侧壁厚（实测推算）
+# ---------- 实物尺寸来自 dims.py（唯一真相源，2026-12-06 起）----------
+# 以前这里把翻边外径叫 BUCKET_MOUTH_OD(=132)，check_base_fit.py 里同名却是口沿(=124)——同名反义。
+# 现统一：RIM=口沿 124，LIP=翻边 132。改尺寸去 dims.py。
+from dims import BUCKET_BOT_OD, BUCKET_MOUTH_ID, BUCKET_RIM_OD, BUCKET_LIP_OD, BUCKET_LIP_H, BUCKET_H, BUCKET_WALL
+from dims import TANK_FLOOR_Z
 BOT_R, TOP_R, TANK_H, TANK_T = BUCKET_BOT_OD / 2, BUCKET_RIM_OD / 2, BUCKET_H, BUCKET_WALL
 #   桶高 127（2026-10-23 实测）；桶底厚未实测，暂按侧壁厚 2.0 建模
 # 替换盖几何（与 p10_tank_lid.py 同参数）
 LID_SKIRT_CLR, LID_SKIRT_WALL, LID_SKIRT_H = 0.8, 2.8, 7.0   # 两级：上5 + 凸出2
 LID_RIM_OD, LID_LIP_OD = 124.0, 132.0                        # 上段 / 凸出环外径
-LID_FLANGE_R = (BUCKET_MOUTH_OD + LID_SKIRT_CLR + 2 * LID_SKIRT_WALL) / 2   # 69.2 盖板半径
-LID_SKIRT_IR = (BUCKET_MOUTH_OD + LID_SKIRT_CLR) / 2                       # 66.4 裙边内孔半径
-TANK_Z = 3.0
+LID_FLANGE_R = (BUCKET_LIP_OD + LID_SKIRT_CLR + 2 * LID_SKIRT_WALL) / 2   # 69.2 盖板半径
+LID_SKIRT_IR = (BUCKET_LIP_OD + LID_SKIRT_CLR) / 2                       # 66.4 裙边内孔半径
+TANK_Z = TANK_FLOOR_Z            # = dims.TANK_FLOOR_Z，不再硬编码
 TRIM = TANK_Z + TANK_H            # 123 桶口
 LID_T = 3.5   # 与 p10 plate_t 同步
 LID_TOP = TRIM + LID_T            # 127 盖顶
@@ -216,7 +211,7 @@ _bucket = trimesh.boolean.difference(
      place(frustum(BOT_R - TANK_T, TOP_R - TANK_T, TANK_H - TANK_T), 0, 0, TANK_T)],
     engine="manifold")
 # 加强翻边: 口沿外凸 4mm 到 phi132, 高 BUCKET_LIP_H (盖板压它顶面, 裙边套它外径)
-_lip = place(frustum(BUCKET_MOUTH_OD / 2, BUCKET_MOUTH_OD / 2, BUCKET_LIP_H), 0, 0, TANK_H - BUCKET_LIP_H)
+_lip = place(frustum(BUCKET_LIP_OD / 2, BUCKET_LIP_OD / 2, BUCKET_LIP_H), 0, 0, TANK_H - BUCKET_LIP_H)
 _lip = trimesh.boolean.difference(
     [_lip, place(frustum(TOP_R, TOP_R, BUCKET_LIP_H), 0, 0, TANK_H - BUCKET_LIP_H)], engine="manifold")
 _bucket = trimesh.boolean.union([_bucket, _lip], engine="manifold")
