@@ -47,11 +47,11 @@
 // ==================== 功能开关（按周开启） ====================
 #define EN_DHT  1   // 2026-11-18 启用：三针版已插 a26–a28，D33→b27，DHT lib 1.4.7 已装
 #define EN_OLED  1   // 2026-11-18 启用：屏已接（VCC/GND→下轨、SDA→D21、SCL→D22），U8g2 2.36.19 已装
-#define EN_WATER  1   // [2026-11-12 解锁] 标定 2372/1050 定稿 + 水位保护实测通过（常开型）→ 全自动闭环启用（会真实出水）
-#define EN_WIFI  1   // [2026-11-19 48h 运行开启] CPE 网络，云端曲线记录
-#define EN_MQTT  1   // [2026-11-19 48h 运行开启] 10s 上行 + 远程浇水通道
-#define EN_WEB  1   // [2026-11-19 48h 运行开启] 局域网保底页
-#define EN_LEVEL  1   // [2026-11-18 定稿启用] 浮球极性三测确认 LEVEL_WET_CLOSED=false
+#define EN_WATER  1   // 标定与水位保护都实测通过 → 全自动闭环（=1 会真实出水）
+#define EN_WIFI  1   // 连 CPE 网络；云端曲线记录
+#define EN_MQTT  1   // 10s 上行 + 远程浇水通道
+#define EN_WEB  1   // 局域网保底页（无外网时仍可读传感器）
+#define EN_LEVEL  1   // 浮球极性三测确认 LEVEL_WET_CLOSED=false
 
 // ==================== 引脚定义（对照《花房接线规划表.md》） ====================
 #define PIN_SOIL    34   // 土壤湿度 AO → ADC1（只读脚，不能接输出设备）
@@ -66,12 +66,12 @@
 // 两个标定端点已完成三轮修订：DRY 用真干土、WET 用完全浸没。
 // ⛔ 若更换土壤传感器，必须重新标定并先保持 EN_WATER=0；否则估偏会永远
 //    不浇水或反复浇水。标定脚本可用 --write 回写下面两行。
-const int SOIL_RAW_DRY = 1855;        // [2026-11-19 二次定稿] 真干土实测 1849~1857 中值——原 2372 是空气悬空值，物理上土永远到不了，导致真干土显示 40%>35% 阈值永不浇水（48h 起表前领导抓出）
-const int SOIL_RAW_WET = 857;         // [2026-11-19 三次定稿] 完全浸没实测 852~862 中值（原 1050 是"蘸水"值，浸没后更低；100%=饱和）
-const int SOIL_THRESHOLD_PCT  = 15;   // [2026-11-22 演示定稿 3→15] 7% 干土可触发，答辩闭环易演示；15% 对 8x8 盆是合理下限
-const unsigned long WATER_MS  = 2000;    // [2026-11-22 领导定 1s→2s] 每轮 ≈64ml（11-10 实测 32.1ml/s），6 轮≈384ml
+const int SOIL_RAW_DRY = 1855;        // 烘干土实测 1849~1857 中值。⚠ 不能用空气悬空值(2372)：土永远到不了那么干，会让真干土显示 40% 而永不浇水
+const int SOIL_RAW_WET = 857;         // 完全浸没实测 852~862 中值。⚠ 不能用"蘸水"值(1050)：浸没后读数更低，100% 才对应饱和
+const int SOIL_THRESHOLD_PCT  = 15;   // 15%：8x8 盆的合理下限。太低（如 7%）土已严重缺水，对植物不好
+const unsigned long WATER_MS  = 2000;    // 2s ≈64ml（泵实测 32.1ml/s），6 轮 ≈384ml，1L 桶够两个多周期
 const unsigned long SETTLE_MS = 30000;   // 浇完等 30 秒复测（防反复触发）
-const unsigned long MANUAL_WATER_MS = 2000; // [2026-11-19 领导定 5s→2s] 远程手动浇水 2 秒 ≈64ml
+const unsigned long MANUAL_WATER_MS = 2000; // 远程手动浇水，与自动同长 ≈64ml
 const int RELAY_ACTIVE_HIGH = 1;  // 继电器触发极性：吸合=高电平填1；实测相反就改0
 
 // ---------- v1.2 异常保护参数 ----------
@@ -79,7 +79,7 @@ const int           MAX_ROUNDS_PER_CYCLE = 6;        // 一次处理最多连浇
 const unsigned long COOLDOWN_MS  = 600000;           // 触发上限后冷却 10 分钟再恢复自动
 
 // ---------- v1.4 水位检测（浮球开关，干接点） ----------
-const bool          LEVEL_WET_CLOSED = false;        // [2026-11-18 实测三次翻转定稿] false=没水时触点闭合（常闭型接线口径）。
+const bool          LEVEL_WET_CLOSED = false;        // false = 没水时触点闭合（常闭型）。⚠ 接反了会"有水报低水位"。
                                                      //   实测链条：贴杆尖(没水)=闭合=LOW→判"低"；靠盖端(有水)=断开=HIGH→判"正常"
                                                      //   （11-12 的 true 判断被 11-18 实机三次观测推翻：当时把"浮子位置"读反了）
 const unsigned long LEVEL_INTERVAL_MS = 100;         // 干接点采样周期（100ms 足够，远快于 3s 浇一轮）
@@ -130,7 +130,7 @@ DHT dht(PIN_DHT, DHT11);
 #if EN_OLED
 #include <Wire.h>
 #include <U8g2lib.h>
-// [2026-11-22 修复] 显式指定 SCL/SDA 引脚：core 3.x 下 u8g2 内部 Wire.begin() 会重置引脚配置，
+// 显式指定 SCL/SDA 引脚：core 3.x 下 u8g2 内部 Wire.begin() 会重置引脚配置，
 // 导致屏能 ACK 但显示数据发不出去（黑屏）。给构造器传引脚让 U8g2 自己管 I2C 初始化。
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE, 22, 21);  // SCL=22, SDA=21
 #endif
@@ -159,12 +159,12 @@ uint8_t       levelSame = 0;     // v1.4：连续一致次数
 // ---------- 继电器极性封装（低电平触发的模块只需改 RELAY_ACTIVE_HIGH） ----------
 void relayOn()  { digitalWrite(PIN_RELAY, RELAY_ACTIVE_HIGH ? HIGH : LOW); }
 void relayOff() { digitalWrite(PIN_RELAY, RELAY_ACTIVE_HIGH ? LOW  : HIGH); }
-// AR08 备注：relayIsOn() 已并入水位保护按状态判定方案，保留给排障用（读回输出锁存电平）
+// relayIsOn() 不参与保护逻辑（保护按 waterState 判定，不读继电器——复测期继电器已断，读它会恒假），只留排障用
 
 // ---------- v1.6 安全映射：替代 Arduino map() 宏 ----------
 // 为什么不用 map()：它是宏，内部做 (x-in_min)*(out_max-out_min)/(in_max-in_min)，
 // 当 in_max == in_min 时【除零】→ ESP32 硬件异常 panic → 重启。
-// 而"标定值填成相等/填反"是本项目最容易发生的误操作。AR16 审计发现，v1.6 修复。
+// 而"标定值填成相等/填反"是本项目最容易发生的误操作。必须在这里拦。
 int safeMap(int x, int inMin, int inMax, int outMin, int outMax) {
   if (inMax == inMin) return outMin;              // 退化：不除零，直接给端点值
   long v = (long)(x - inMin) * (outMax - outMin) / (long)(inMax - inMin) + outMin;
@@ -174,7 +174,7 @@ int safeMap(int x, int inMin, int inMax, int outMin, int outMax) {
 
 // ---------- 模拟口均值滤波：10 次取平均，抑制读数抖动（报告可写的技术点） ----------
 int readAverage(int pin) {                      // [P29/P30] v1.9：中值滤波替代均值
-  const uint8_t N = 9;                           // AR39 实测尖峰为单点错值（秒位固定），中值对单点尖刺免疫
+  const uint8_t N = 9;                           // 实测尖峰都是单点错值，中值滤波对单点尖刺免疫
   int v[N];
   for (uint8_t i = 0; i < N; i++) { v[i] = analogRead(pin); delayMicroseconds(500); }
   for (uint8_t i = 1; i < N; i++) {              // 插入排序取中值（N=9 开销可忽略）
@@ -280,8 +280,8 @@ void waterTick() {
     return;
   }
 
-  // ---- 浇水相关状态（1/2/3）：水位过低 → 立即断泵并复位周期（AR08 修复：原 v1.2 只查
-  //      状态1，状态2 复测等待 30s / 状态3 手动浇水期间水位跌到低点都无人管。
+  // ---- 浇水相关状态（1/2/3）：水位过低 → 立即断泵并复位周期（必须覆盖 1/2/3 全部浇水态：只查
+  //      状态1 的话，状态2 复测等待 30s / 状态3 手动浇水期间水位跌到低点就无人管——33 秒盲窗）。
   //      按 waterState 判定而非读回继电器电平——状态2 进入前继电器必已断开，
   //      靠 relayIsOn() 门控会让状态2 分支成为死代码，复测期只能"脉冲一拍再停"）----
 #if EN_LEVEL
@@ -344,7 +344,7 @@ void waterTick() {
           Serial.printf("[保护] 已连浇 %d 轮仍判缺水 —— 传感器可能脱土/线松/故障，停止浇水并冷却 %lu 分钟\n",
                         waterRounds, COOLDOWN_MS / 60000UL);
         } else {
-          waterRounds++;                        // AR08 修复：进入下一轮前同步计数，
+          waterRounds++;                        // 进入下一轮前必须同步计数（漏了这行 → 计数永远为 1 → 连浇上限失效，
                                                 // 否则 waterRounds 恒为 1，连浇上限永远够不到（v1.2 保护形同虚设）
           Serial.printf("[自动] 复测仍缺水，再浇第 %d/%d 轮\n", waterRounds, MAX_ROUNDS_PER_CYCLE);
           relayOn(); waterState = 1; waterTimer = now;
@@ -386,7 +386,7 @@ void mqttCallback(char* topic, byte* payload, unsigned int len) {
   String msg = "";
   for (unsigned int i = 0; i < len; i++) msg += (char)payload[i];
   msg.trim();                                   // v1.1：去首尾空白/换行，防误匹配
-  msg.toLowerCase();                            // AR08：巴法云部分客户端发 "ON"/"On"，统一小写再比
+  msg.toLowerCase();                            // 巴法云部分客户端发 "ON"/"On"，统一小写再比
   Serial.printf("[MQTT] 收到 %s: %s\n", topic, msg.c_str());
   if (String(topic) == TOPIC_CMD && msg == "on") {   // 精确匹配 on，避免 "online" 等串误触发
 #if EN_WATER
@@ -414,7 +414,7 @@ void publishData() {   // 巴法云 App 详情页是「左格标签 / 右格数�
                        // ⛔ 首字符不能是 #：多出的空段会把整排配对推歪一格（实测首页卡片变 0%|100）
                        // 顺序必须与小程序面板字段顺序一致：土壤/光照/温度/气湿/状态/水位
                        // 2026-11-19 第一次修正：原"字段#值|字段#值"带竖线，竖线漏进显示
-                       // 2026-11-23 第二次修正（AR41）：App 详情页实测——首段若是纯数字（如 #100#1012）
+                       // App 详情页实测：首段若是纯数字（如 #100#1012）
                        //   则该数字被塞进「标签」位置，第一行显示成 "100 % | 1012" 而无字段名
                        //   正确写法：土壤#100#光照#1012#… 让每个标签落在左格
   String p = "土壤#" + String(gSoilPct) + "#光照#" + String(gLightRaw);
@@ -429,7 +429,7 @@ void publishData() {   // 巴法云 App 详情页是「左格标签 / 右格数�
   }
 #endif
 #if EN_WATER
-  // 2026-11-19 领导要求：用易懂标签，且与"水位=正常"区分开
+  // 用易懂标签，且与"水位=正常"区分开（巴法云 App 会把首个 # 段塞进标签位）
   const char* st = "待命";          // 湿度够，监视中
   if (waterState == 1) st = "正在浇水";
   else if (waterState == 2) st = "等土吸水";   // 浇完静置 30s 复测
@@ -474,7 +474,7 @@ void setup() {
 
   // ===== v1.6：继电器电平【第一优先】锁定 =====
   // 必须在任何可能停机的检查之前！否则 EN_WATER=1 时走到下面的标定停机分支，
-  // 继电器引脚仍是高阻 → 低电平触发模块可能误吸合 → 泵空转（AR17 重审发现）。
+  // 继电器引脚仍是高阻 → 低电平触发模块可能误吸合 → 泵空转。
   digitalWrite(PIN_RELAY, RELAY_ACTIVE_HIGH ? LOW : HIGH);
   pinMode(PIN_RELAY, OUTPUT);
   relayOff();
@@ -495,7 +495,7 @@ void setup() {
 
   // ===== v1.6 标定合法性【硬停机】=====
   // 旧版只 Serial.println 警告就继续跑 → loop 里 map() 除零 → panic → 无限重启，
-  // 串口只能看到一行警告就重启，极难排查（AR16 审计 P0-2）。现在直接停机，红灯快闪挂起。
+  // 串口只能看到一行警告就重启，极难排查。所以直接停机，红灯快闪挂起，不靠串口。
   bool calBad = false;
   if (SOIL_RAW_DRY <= SOIL_RAW_WET) {
     Serial.println("!! [致命] SOIL_RAW_DRY <= SOIL_RAW_WET —— 标定值填反或相等 !!");
@@ -514,7 +514,7 @@ void setup() {
       delay(100);
     }
   }
-  if (SOIL_RAW_DRY - SOIL_RAW_WET < 800) {      // AR08 防呆：量程太窄映射会放大噪声
+  if (SOIL_RAW_DRY - SOIL_RAW_WET < 800) {      // 防呆：量程太窄（<800）映射会放大噪声，且多半是标定值填错
     Serial.println("!! [自检警告] 干湿标定差 <800，湿度%会对读数噪声过敏，建议重测标定 !!");
   }
 
@@ -562,7 +562,7 @@ void setup() {
 #endif
   readSensors();
   gSensorReady = true;                          // v1.1：首次读数完成，自动浇水/状态灯从此用真值判断
-  logSetup();                                   // [2026-11-19] 本地数据记录就绪
+  logSetup();                                   // 本地 CSV 记录就绪（LittleFS，每 10s 一条）
 }
 
 unsigned long tSensor = 0, tOled = 0, tPub = 0;
