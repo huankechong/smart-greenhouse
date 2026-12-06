@@ -113,6 +113,7 @@ gh pr create --base main --head <branch> --title "<标题>" --body "<要点>"
 | `outputs/素材/**` | `素材/**`（同名同构；**`_敏感_不入库/` 只存在于本机，绝不入库也绝不拷 E 盘公开区**） |
 | `docs/private/*`（邮件模板） | `docs/private/*`（同名同构） |
 | `outputs/素材/邮件成品/`（申请单 docx/pdf/html 成品） | `素材/邮件成品/`（同名同构；.md 模板在 docs/private/） |
+| `.workbuddy/`（memory 日志 / MEMORY.md） | **绝不镜像**。E 盘是人看的归档，记忆日志是 AI 内部工作记录（含过程性表述），留在本机即可；11 月旧分桶方案曾把它们拷到 E 盘根，2026-12-06 已清 |
 | `outputs/接线图生成器/` | **不镜像**（3 个脚本：`build_wiring_v5.py` 生成现役 `docs/操作手册/花房接线图_整机总图.html`，`export_wiring_png.py` 导 PNG）；交付物 2 张 PNG 在 `docs/操作手册/接线图导出/`（v5.5 板旁翻面版） |
 
 - **判定"文件缺失"必须做内容级校验**（md5 或去行尾后比对），不能只靠 `[ -e ]` 存在性判断——仓库与 E 盘目录名不同，逐路径 `[ -e ]` 必然误报。AR12 第四节记了这个教训。
