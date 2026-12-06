@@ -52,3 +52,7 @@ __pycache__/
 
 # ppt-master SVG 质检报告残留（工具产物，不入库）
 /svg_quality_report.json
+
+# svg_to_pptx 每次导出自动备份 SVG（output/ 曾因此长到 161MB）
+docs/答辩演示_v2/deck_src/*/backup/
+docs/答辩演示_v2/deck_src/*/exports/

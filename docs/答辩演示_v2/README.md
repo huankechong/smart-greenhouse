@@ -37,6 +37,16 @@ deck_src/
 - `images/bemfa_console.png` 已打码（遮住 MQTT 主题名）
 - 导出命令的**工作目录要是 `deck_src/cn/` 或 `deck_src/en/`**，脚本按相对路径找 SVG
 
+**重新导出 pptx 的完整步骤**（在 `deck_src/cn/` 或 `deck_src/en/` 下）：
+```bash
+SK=~/.workbuddy/skills/ppt-master/scripts
+python $SK/svg_quality_checker.py . --quick-generate --canonical-authoring --stage final   # 必须先跑，否则下一步报 not-provided
+python $SK/svg_to_pptx.py . --quick-generate --with-notes                                 # 产物在 exports/，已 gitignore
+```
+每次导出会自动往 `backup/` 备份一份 SVG（已 gitignore）——**不清理会无限长大**，`output/` 曾经因此长到 280MB。
+
+`make_chart_48h.py` 生成第 11 页的 68h 曲线图（读 `outputs/素材/素材整理_2026-11-22/48h全量.csv`，写出和仓库里 `chart-48h.png` 字节一致的图）。
+
 ## 分工与页码（最终版）
 
 | 讲者 | 页码 | 备注 |
