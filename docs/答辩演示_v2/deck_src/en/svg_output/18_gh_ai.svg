@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-18_gh_ai-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> WHERE AI FITS — THE HONEST SLIDE</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 18/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">FULL DISCLOSURE</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">We used AI heavily. Here is exactly how,</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#7FA8CE">and why that made the project better.</text>
+  </g>
+  <g id="flow-ai" data-pptx-bounds="60 246 350 220">
+    <rect x="60" y="246" width="350" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="246" width="350" height="4" fill="#FFD9A0"/>
+    <text x="84" y="282" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#FFD9A0" letter-spacing="3">AI WROTE</text>
+    <text x="84" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Firmware drafts &amp; refactors<tspan x="84" dy="24">Parametric 3D scripts</tspan><tspan x="84" dy="24">Most R1-line PRs (43 of 56)</tspan><tspan x="84" dy="24">Audit report first passes</tspan><tspan x="84" dy="24">English copy — this deck</tspan></text>
+  </g>
+  <g id="flow-arrow-1" data-pptx-bounds="410 330 56 60">
+    <text x="424" y="366" font-family="Segoe UI" font-size="30" fill="#7FA8CE">→</text>
+  </g>
+  <g id="flow-humans" data-pptx-bounds="466 246 350 220">
+    <rect x="466" y="246" width="350" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="466" y="246" width="350" height="4" fill="#E8835C"/>
+    <text x="490" y="282" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#E8835C" letter-spacing="3">HUMANS DECIDED</text>
+    <text x="490" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Every calibration value<tspan x="490" dy="24">(2372 → 1855 was a human catch)</tspan><tspan x="490" dy="24">Every threshold — 15%, 2 s, 6 rounds</tspan><tspan x="490" dy="24">What to build, what to skip</tspan><tspan x="490" dy="24">Every merge · every slide claim</tspan></text>
+  </g>
+  <g id="flow-arrow-2" data-pptx-bounds="816 330 56 60">
+    <text x="830" y="366" font-family="Segoe UI" font-size="30" fill="#7FA8CE">→</text>
+  </g>
+  <g id="flow-rules" data-pptx-bounds="872 246 348 220">
+    <rect x="872" y="246" width="348" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="872" y="246" width="348" height="4" fill="#E8835C"/>
+    <text x="896" y="282" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#E8835C" letter-spacing="3">RULES BOUNDED IT</text>
+    <text x="896" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">No direct pushes to main<tspan x="896" dy="24">PR + review for everything</tspan><tspan x="896" dy="24">Secrets only as placeholders</tspan><tspan x="896" dy="24">Members' work from their</tspan><tspan x="896" dy="24">own accounts</tspan></text>
+  </g>
+  <g id="split-why" data-pptx-bounds="60 490 600 120">
+    <rect x="60" y="490" width="4" height="90" fill="#A0C8EB" opacity="0.5"/>
+    <text x="88" y="518" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#7FA8CE" letter-spacing="3">WHY IT WORKED</text>
+    <text x="88" y="546" font-family="Segoe UI" font-size="18" fill="#C4D9EC">AI output <tspan font-weight="bold" fill="#FFFFFF">never trusted, always reviewed</tspan> — both bugs survived</text>
+    <text x="88" y="572" font-family="Segoe UI" font-size="18" fill="#C4D9EC">because we audited, not assumed. Same discipline caught AI's slips:</text>
+    <text x="88" y="598" font-family="Segoe UI" font-size="18" fill="#C4D9EC">stale constants, template drift, old calibration values.</text>
+  </g>
+  <g id="split-why-tell" data-pptx-bounds="665 490 615 120">
+    <rect x="652" y="490" width="4" height="90" fill="#A0C8EB" opacity="0.5"/>
+    <text x="680" y="518" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#7FA8CE" letter-spacing="3">WHY WE'RE TELLING YOU</text>
+    <text x="680" y="546" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Because hiding it would be the one thing that couldn't survive a question.</text>
+    <text x="680" y="572" font-family="Segoe UI" font-size="18" fill="#C4D9EC">The course is <tspan font-weight="bold" fill="#FFFFFF">project work</tspan> — the deliverable is a working system and</text>
+    <text x="680" y="598" font-family="Segoe UI" font-size="18" fill="#C4D9EC">an honest process. This is our process.</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="60 620 1160 60">
+    <text x="60" y="646" font-family="Segoe UI" font-size="18" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">The rule we actually learned:</tspan> AI can write anything — but a number only becomes a fact</text>
+    <text x="60" y="672" font-family="Segoe UI" font-size="18" fill="#FFFFFF">when a human has measured it, and a line only becomes code when someone has reviewed it.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 682 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">18 / 23</text>
+  </g>
+</svg>

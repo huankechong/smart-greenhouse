@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-09a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第二幕 <tspan fill="#E8835C">·</tspan> Bug 2 / 2 —— 10-20 代码审计发现</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 09/23 · AR10-M1</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">水位保护</text>
+    <text x="60" y="170" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">低水位保护有 33 秒盲窗（浇水 2s + 复测 30s + 余量 1s）——<tspan x="60" dy="40" fill="#7FA8CE">第一次修复反而帮了倒忙。</tspan></text>
+  </g>
+  <g id="timeline" data-pptx-bounds="60 262 1160 120">
+    <text x="60" y="286" font-family="Segoe UI" font-size="17" fill="#C4D9EC">一个浇水周期，按真实比例（约 35 秒）：</text>
+    <line x1="60" y1="330" x2="1200" y2="330" stroke="#A0C8EB" stroke-width="3" opacity="0.3"/>
+    <rect x="60" y="322" width="120" height="16" fill="#7AD6A8"/>
+    <rect x="180" y="322" width="330" height="16" fill="#E88A7A"/>
+    <rect x="510" y="322" width="120" height="16" fill="#7AD6A8"/>
+    <text x="60" y="312" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">0 秒</text>
+    <text x="180" y="312" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">2 秒 — 复测开始</text>
+    <text x="510" y="312" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">32 秒</text>
+    <text x="60" y="364" font-family="Consolas, monospace" font-size="15" fill="#7AD6A8">保护生效</text>
+    <text x="200" y="364" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#E88A7A">33 秒无人守护——泵会一直空转</text>
+    <text x="510" y="364" font-family="Consolas, monospace" font-size="15" fill="#7AD6A8">保护生效</text>
+  </g>
+  <g id="cause-box" data-pptx-bounds="60 410 556 170">
+    <rect x="60" y="410" width="556" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="410" width="4" height="170" fill="#E8835C"/>
+    <text x="92" y="446" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="3">根因</text>
+    <text x="92" y="480" font-family="Segoe UI" font-size="18" fill="#C4D9EC">浮球检查<tspan font-weight="bold" fill="#FFFFFF">只写在"浇水"状态里</tspan>。</text>
+    <text x="92" y="508" font-family="Segoe UI" font-size="18" fill="#C4D9EC">30 秒复测窗口——状态 2——从头到尾</text>
+    <text x="92" y="536" font-family="Segoe UI" font-size="18" fill="#C4D9EC">没看过它。水位可以在这段时间见底，</text>
+    <text x="92" y="564" font-family="Segoe UI" font-size="18" fill="#C4D9EC">没有任何代码在意。</text>
+  </g>
+  <g id="fix-box" data-pptx-bounds="664 410 556 170">
+    <rect x="664" y="410" width="556" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="664" y="410" width="4" height="170" fill="#E8835C"/>
+    <text x="696" y="446" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="3">帮倒忙的修复，和真正的修复</text>
+    <text x="696" y="480" font-family="Segoe UI" font-size="18" fill="#C4D9EC">第一次用 <tspan font-family="Consolas, monospace" fill="#FFD9A0">relayIsOn()</tspan> 门控——可复测时</text>
+    <text x="696" y="508" font-family="Segoe UI" font-size="18" fill="#C4D9EC">继电器<tspan font-weight="bold" fill="#FFFFFF">本来就断开</tspan>，条件恒假，成了死代码。</text>
+    <text x="696" y="536" font-family="Segoe UI" font-size="18" fill="#C4D9EC">v1.5.1 正解：守护提到<tspan font-weight="bold" fill="#FFFFFF">分发器之上</tspan>——</text>
+    <text x="696" y="564" font-family="Segoe UI" font-size="18" fill="#C4D9EC">三个活动状态，一道门全管住。</text>
+  </g>
+  <g id="lesson" data-pptx-bounds="60 606 1160 66">
+    <rect x="60" y="606" width="1160" height="66" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="606" width="4" height="66" fill="#E8835C"/>
+    <text x="92" y="632" font-family="Segoe UI" font-size="20" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">规律：</tspan>写在一个状态里的守护，只保护那一个状态。</text>
+    <text x="92" y="660" font-family="Segoe UI" font-size="20" fill="#FFFFFF">挪到分发器之上，它就保护所有状态——一次挪动关掉 33 秒盲窗。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 684 1160 25">
+    <text x="60" y="702" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">经四场景状态机模拟验证（AR10）——包括"复测途中水位跌落"</text>
+    <text x="1220" y="702" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">09 / 23</text>
+  </g>
+</svg>

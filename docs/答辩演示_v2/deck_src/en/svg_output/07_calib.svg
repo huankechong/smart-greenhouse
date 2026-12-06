@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-07_calib-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 1 <tspan fill="#E8835C">·</tspan> THE LINE THAT DECIDES EVERYTHING</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 07/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">CALIBRATION · DRY 1855 / WET 857</text>
+    <text x="60" y="170" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">Two wrong numbers made a truly dry pot</text>
+    <text x="60" y="208" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">read 40% — and it would never be watered.</text>
+  </g>
+  <g id="era-first" data-pptx-bounds="60 240 1160 180">
+    <text x="60" y="262" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">11-08 · FIRST TRY</text>
+    <rect x="60" y="276" width="1160" height="140" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="276" width="4" height="140" fill="#E88A7A"/>
+    <text x="92" y="318" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#E88A7A">2372 <tspan fill="#7FA8CE" font-size="20">/ 1050</tspan></text>
+    <text x="400" y="312" font-family="Segoe UI" font-size="20" fill="#C4D9EC">"Dry" = sensor in <tspan font-weight="bold" fill="#FFFFFF">air</tspan> · "Wet" = probe in <tspan font-weight="bold" fill="#FFFFFF">wet wipe</tspan></text>
+    <text x="400" y="344" font-family="Segoe UI" font-size="20" fill="#C4D9EC">Real dry soil read <tspan font-weight="bold" fill="#FFFFFF">40%</tspan> — above threshold. <tspan font-weight="bold" fill="#E88A7A">It would never water. Silently.</tspan></text>
+  </g>
+  <g id="era-fixed" data-pptx-bounds="60 430 1160 160">
+    <text x="60" y="452" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">11-19 · FIXED</text>
+    <rect x="60" y="466" width="1160" height="120" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="466" width="4" height="120" fill="#7AD6A8"/>
+    <text x="92" y="508" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#7AD6A8">1855 <tspan fill="#7FA8CE" font-size="20">/ 857</tspan></text>
+    <text x="400" y="506" font-family="Segoe UI" font-size="20" fill="#C4D9EC">"Dry" = probe in <tspan font-weight="bold" fill="#FFFFFF">oven-dry soil</tspan> · "Wet" = <tspan font-weight="bold" fill="#FFFFFF">fully submerged</tspan></text>
+    <text x="400" y="538" font-family="Segoe UI" font-size="20" fill="#C4D9EC">Endpoints now match the world the sensor lives in.</text>
+  </g>
+  <g id="lesson" data-pptx-bounds="60 612 1160 62">
+    <rect x="60" y="612" width="1160" height="60" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="612" width="4" height="60" fill="#E8835C"/>
+    <text x="92" y="648" font-family="Segoe UI" font-size="20" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">What we learned:</tspan> a silent 40% failure looks exactly like a healthy system.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 685 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">07 / 23</text>
+  </g>
+</svg>

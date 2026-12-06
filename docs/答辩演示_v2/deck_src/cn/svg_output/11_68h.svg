@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-11a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 68 小时长跑</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 11/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 700 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">长跑证据</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">设计目标是 48 小时。<tspan x="60" dy="40">我们跑出了 68——每条采样都留了下来。</tspan></text>
+  </g>
+  <g id="chart-48h" data-pptx-bounds="60 240 700 394">
+    <image href="../images/chart-48h.png" x="60" y="240" width="700" height="394" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="60" y="240" width="700" height="394" fill="none" stroke="#A0C8EB" stroke-width="1"/>
+  </g>
+  <g id="stat-68" data-pptx-bounds="800 240 478 105">
+    <rect x="800" y="240" width="420" height="2" fill="#E8835C"/>
+    <text x="800" y="296" font-family="Consolas, monospace" font-size="42" font-weight="bold" fill="#FFFFFF">68 <tspan fill="#FFD9A0" font-size="22">小时</tspan></text>
+    <text x="800" y="324" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">累计 · 11-19 21:57 → 11-22 18:00 · 3 次重启</text>
+  </g>
+  <g id="stat-53" data-pptx-bounds="800 348 478 105">
+    <rect x="800" y="348" width="420" height="1" fill="#A0C8EB" opacity="0.3"/>
+    <text x="800" y="404" font-family="Consolas, monospace" font-size="42" font-weight="bold" fill="#FFFFFF">53.12 <tspan fill="#FFD9A0" font-size="22">小时</tspan></text>
+    <text x="800" y="432" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">最长单段连续运行</text>
+  </g>
+  <g id="stat-records" data-pptx-bounds="800 456 478 105">
+    <rect x="800" y="456" width="420" height="1" fill="#A0C8EB" opacity="0.3"/>
+    <text x="800" y="512" font-family="Consolas, monospace" font-size="42" font-weight="bold" fill="#FFFFFF">24,533</text>
+    <text x="800" y="540" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">条记录 @ 10 秒 · 本地落盘 · 零云依赖</text>
+  </g>
+  <g id="stat-zero" data-pptx-bounds="800 564 478 98">
+    <rect x="800" y="564" width="420" height="1" fill="#A0C8EB" opacity="0.3"/>
+    <text x="800" y="620" font-family="Consolas, monospace" font-size="42" font-weight="bold" fill="#FFFFFF">0</text>
+    <text x="800" y="648" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">次 panic · 3 次重启，换充电宝</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 668 1160 22">
+    <text x="60" y="684" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">不是"连续 48 小时"——是跨重启的累计。CSV 能证明什么，我们就怎么说。</text>
+    <text x="1220" y="684" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">11 / 23</text>
+  </g>
+</svg>

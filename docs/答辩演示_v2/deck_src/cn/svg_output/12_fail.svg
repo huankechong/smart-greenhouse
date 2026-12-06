@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-12a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 如实的部分</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 12/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">真正失效的</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">第 14.93 小时后，土壤通道死了——<tspan x="60" dy="40" fill="#7FA8CE">根因是面包板地轨接触不良，不是代码。</tspan></text>
+  </g>
+  <g id="box-failure" data-pptx-bounds="60 256 560 270">
+    <rect x="60" y="256" width="560" height="270" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="256" width="560" height="4" fill="#E88A7A"/>
+    <text x="92" y="296" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#E88A7A" letter-spacing="3">失效本身</text>
+    <text x="92" y="366" font-family="Consolas, monospace" font-size="52" font-weight="bold" fill="#FFFFFF">14.93 <tspan fill="#7FA8CE" font-size="26">小时</tspan></text>
+    <text x="92" y="408" font-family="Segoe UI" font-size="18" fill="#C4D9EC">这是土壤通道保持有效的时间</text>
+    <text x="92" y="436" font-family="Segoe UI" font-size="18" fill="#C4D9EC">（5,376 条采样）。从 <tspan font-weight="bold" fill="#FFFFFF">11-20 12:00</tspan> 起，</text>
+    <text x="92" y="464" font-family="Segoe UI" font-size="18" fill="#C4D9EC">读数锁死在量程端点——一条水平线，</text>
+    <text x="92" y="492" font-family="Segoe UI" font-size="18" fill="#C4D9EC">整整 53 小时没有任何信号。</text>
+  </g>
+  <g id="box-diagnosis" data-pptx-bounds="660 256 560 270">
+    <rect x="660" y="256" width="560" height="270" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="660" y="256" width="560" height="4" fill="#7AD6A8"/>
+    <text x="692" y="296" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7AD6A8" letter-spacing="3">诊断结论</text>
+    <text x="692" y="366" font-family="Consolas, monospace" font-size="52" font-weight="bold" fill="#FFFFFF">GND <tspan fill="#7FA8CE" font-size="26">轨</tspan></text>
+    <text x="692" y="400" font-family="Segoe UI" font-size="18" fill="#C4D9EC">逐层排除：换备用探头仍异常 →</text>
+    <text x="692" y="428" font-family="Segoe UI" font-size="18" fill="#C4D9EC">绕过面包板直连 ESP32 →<tspan font-weight="bold" fill="#FFFFFF">读数立即恢复</tspan>。</text>
+    <text x="692" y="456" font-family="Segoe UI" font-size="18" fill="#C4D9EC">根因：<tspan font-weight="bold" fill="#FFFFFF">面包板供电轨接触不良</tspan>，探头无恙</text>
+    <text x="692" y="484" font-family="Segoe UI" font-size="18" fill="#C4D9EC">（现役探头就是当时那支）。其余通道全程 68 h 有效。</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="60 556 1160 100">
+    <rect x="60" y="556" width="1160" height="100" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="556" width="4" height="100" fill="#E8835C"/>
+    <text x="92" y="594" font-family="Segoe UI" font-size="19" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">为什么主动讲：</tspan>日志抓住了这次硬件死亡；固件降级运行不崩溃；</text>
+    <text x="92" y="622" font-family="Segoe UI" font-size="19" fill="#FFFFFF">事后几分钟定位根因——数据全在本地。</text>
+    <text x="92" y="646" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFD9A0">能解释的失败，比不能解释的成功更有价值。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 672 1160 25">
+    <text x="60" y="690" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">完整 CSV 与分段分析：AR39 / AR40 · 口径基准：docs/报告素材/口径统一表</text>
+    <text x="1220" y="690" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">12 / 23</text>
+  </g>
+</svg>

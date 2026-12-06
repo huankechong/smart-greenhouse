@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-10a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第二幕 <tspan fill="#E8835C">·</tspan> 两个 bug 教我们的事</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 10/22</text>
+  </g>
+  <g id="quote-main" data-pptx-bounds="140 230 1000 230">
+    <text x="640" y="300" text-anchor="middle" font-family="Segoe UI" font-size="54" font-weight="bold" fill="#FFFFFF">一个从未执行过的保护功能，<tspan x="640" dy="68">不是一个功能。</tspan></text>
+  </g>
+  <g id="quote-sub" data-pptx-bounds="140 470 1000 60">
+    <text x="640" y="506" text-anchor="middle" font-family="Segoe UI" font-size="28" font-weight="300" fill="#E8835C">它只是一条注释，穿着代码的外衣。</text>
+  </g>
+  <g id="rule" data-pptx-bounds="580 550 120 3">
+    <rect x="580" y="550" width="120" height="3" fill="#E8835C"/>
+  </g>
+  <g id="footer" data-pptx-bounds="60 665 1160 25">
+    <text x="60" y="682" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">两个 bug 都带着"保护"的注释上线。它们都没有触发过。</text>
+    <text x="1220" y="682" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">10 / 23</text>
+  </g>
+</svg>

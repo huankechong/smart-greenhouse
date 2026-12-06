@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-14_vs-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 CLOSE <tspan fill="#E8835C">·</tspan> WHY BUILD ONE?</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 15/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">THE HONEST COMPARISON</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">A ¥60 store kit waters a plant too.</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#7FA8CE">Here is what ours does that it can't.</text>
+  </g>
+  <g id="col-them" data-pptx-bounds="60 250 560 360">
+    <rect x="60" y="250" width="560" height="360" fill="#FFD9A0" fill-opacity="0.04" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="250" width="560" height="4" fill="#7FA8CE"/>
+    <text x="92" y="290" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#7FA8CE" letter-spacing="3">STORE-BOUGHT WATERING KIT</text>
+    <text x="92" y="330" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7FA8CE">✓</tspan>  Waters on a <tspan font-weight="bold" fill="#FFFFFF">timer</tspan> — rain or shine, dry or soaked</text>
+    <text x="92" y="366" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  No soil feedback: can't tell wet from dry</text>
+    <text x="92" y="402" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  Over-waters into the saucer; you find out by smell</text>
+    <text x="92" y="438" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  No log, no history — can't debug a dead plant</text>
+    <text x="92" y="474" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  Sealed box: when it breaks, you throw it away</text>
+    <text x="92" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">≈ ¥40–80 · TIMER MODELS</text>
+  </g>
+  <g id="col-us" data-pptx-bounds="660 250 560 360">
+    <rect x="660" y="250" width="560" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="660" y="250" width="560" height="4" fill="#E8835C"/>
+    <text x="692" y="290" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="3">OURS</text>
+    <text x="692" y="330" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  Waters on <tspan font-weight="bold" fill="#FFFFFF">measured moisture</tspan> — refuses when it shouldn't</text>
+    <text x="692" y="366" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  Six guardrails, named failure modes — <tspan font-weight="bold" fill="#FFFFFF">two caught</tspan></text>
+    <text x="692" y="402" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  68 h of local data — the plant's whole story, replayable</text>
+    <text x="692" y="438" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  Cloud + mini-program + LAN fallback — none required</text>
+    <text x="692" y="474" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  Fully repairable: parametric parts, public repo, ¥14 board</text>
+    <text x="692" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">¥107–136 SELF-BOUGHT · REPO PUBLIC</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 626 1160 56">
+    <rect x="60" y="626" width="1160" height="56" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="626" width="4" height="56" fill="#E8835C"/>
+    <text x="92" y="650" font-family="Segoe UI" font-size="18" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">The point was never "cheaper".</tspan> It was: a machine you can interrogate —</text>
+    <text x="92" y="674" font-family="Segoe UI" font-size="18" fill="#FFFFFF">why did it water, why didn't it, show me the data — beats a black box at any price.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 700 220 18">
+    <text x="1220" y="712" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">15 / 23</text>
+  </g>
+</svg>

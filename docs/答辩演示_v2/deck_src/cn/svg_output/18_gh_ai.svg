@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-18a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> AI 的位置——如实的一页</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 18/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">完全公开</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">我们大量使用了 AI。它的位置在这里，<tspan x="60" dy="38" fill="#7FA8CE">以及为什么这让项目变得更好。</tspan></text>
+  </g>
+  <g id="flow-ai" data-pptx-bounds="60 246 350 220">
+    <rect x="60" y="246" width="350" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="246" width="350" height="4" fill="#FFD9A0"/>
+    <text x="84" y="282" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="3">AI 写的</text>
+    <text x="84" y="308" font-family="Segoe UI" font-size="17" fill="#C4D9EC">固件草稿与重构<tspan x="84" dy="24">参数化 3D 脚本</tspan><tspan x="84" dy="24">R1 账号 PR 42/56</tspan><tspan x="84" dy="24">审计报告初稿 · 文案</tspan></text>
+  <text x="84" y="432" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#E88A7A">AI 的局限：会编造、会过时、会过度自信</text><text x="84" y="456" font-family="Segoe UI" font-size="15" fill="#C4D9EC">所以每个输出都要人工复核——见下方规矩</text></g>
+  <g id="flow-arrow-1" data-pptx-bounds="412 330 52 60">
+    <text x="438" y="368" text-anchor="middle" font-family="Segoe UI" font-size="30" fill="#7FA8CE">→</text>
+  </g>
+  <g id="flow-humans" data-pptx-bounds="466 246 350 220">
+    <rect x="466" y="246" width="350" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="466" y="246" width="350" height="4" fill="#E8835C"/>
+    <text x="490" y="282" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#E8835C" letter-spacing="3">人决定的</text>
+    <text x="490" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">每个标定值（2372→1855<tspan x="490" dy="26">是人抓出来的）</tspan><tspan x="490" dy="26">每个阈值 15% · 2s · 6 轮</tspan><tspan x="490" dy="26">做什么、砍什么</tspan><tspan x="490" dy="26">每一次合并、每句上稿的话</tspan></text>
+  </g>
+  <g id="flow-arrow-2" data-pptx-bounds="818 330 52 60">
+    <text x="844" y="368" text-anchor="middle" font-family="Segoe UI" font-size="30" fill="#7FA8CE">→</text>
+  </g>
+  <g id="flow-rules" data-pptx-bounds="872 246 348 220">
+    <rect x="872" y="246" width="348" height="220" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="872" y="246" width="348" height="4" fill="#E8835C"/>
+    <text x="896" y="282" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#E8835C" letter-spacing="3">规矩约束的</text>
+    <text x="896" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">不许直推 main<tspan x="896" dy="26">一切经 PR + 评审</tspan><tspan x="896" dy="26">密钥只做占位符</tspan><tspan x="896" dy="26">组员的活用组员的</tspan><tspan x="896" dy="26">账号提交</tspan></text>
+  </g>
+  <g id="split-why" data-pptx-bounds="60 490 590 120">
+    <rect x="60" y="490" width="4" height="120" fill="#A0C8EB" opacity="0.5"/>
+    <text x="88" y="518" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7FA8CE" letter-spacing="3">为什么行得通</text>
+    <text x="88" y="546" font-family="Segoe UI" font-size="18" fill="#C4D9EC">AI 产出<tspan font-weight="bold" fill="#FFFFFF">从不被默认相信，永远被评审</tspan>。</text>
+    <text x="88" y="572" font-family="Segoe UI" font-size="18" fill="#C4D9EC">第二幕两个 bug 能活到被发现，因为</text>
+    <text x="88" y="598" font-family="Segoe UI" font-size="18" fill="#C4D9EC">我们审计而非假设——同一纪律也抓了 AI 的错。</text>
+  </g>
+  <g id="split-why-tell" data-pptx-bounds="665 490 615 120">
+    <rect x="665" y="490" width="4" height="120" fill="#A0C8EB" opacity="0.5"/>
+    <text x="693" y="518" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7FA8CE" letter-spacing="3">为什么主动讲</text>
+    <text x="693" y="546" font-family="Segoe UI" font-size="18" fill="#C4D9EC">因为藏着掖着是唯一过不了提问的选择。</text>
+    <text x="693" y="572" font-family="Segoe UI" font-size="18" fill="#C4D9EC">这门课叫 <tspan font-weight="bold" fill="#FFFFFF">Project Work</tspan>——交付物是一个</text>
+    <text x="693" y="598" font-family="Segoe UI" font-size="18" fill="#C4D9EC">能跑的系统和一个诚实的过程。这就是我们的过程。</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="60 620 1160 60">
+    <text x="60" y="646" font-family="Segoe UI" font-size="19" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">真正学到的规矩：</tspan>AI 什么都能写——但一个数字只有被人测过才是事实，</text>
+    <text x="60" y="674" font-family="Segoe UI" font-size="19" fill="#FFFFFF">一行代码只有被人审过才是代码。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 682 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">18 / 23</text>
+  </g>
+</svg>

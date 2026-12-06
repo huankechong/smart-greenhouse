@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-12b" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> APP CONTROL + WEB FALLBACK</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 13/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 124">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">BEMFA MQTT · THREE WAYS IN, NONE LOCKED</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">Water from the mini-program, LAN page as fallback —<tspan x="60" dy="40" fill="#7FA8CE">WiFi dies, the machine doesn't go blind.</tspan></text>
+  </g>
+  <g id="shot-mini" data-pptx-bounds="60 226 380 434">
+    <rect x="60" y="226" width="380" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="226" width="380" height="4" fill="#E8835C"/>
+    <image href="../images/mini_program.png" x="161" y="238" width="178" height="362" preserveAspectRatio="xMidYMid meet"/>
+    <text x="84" y="618" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#FFD9A0" letter-spacing="2">MINI-PROGRAM (BEMFA MQTT)</text>
+    <text x="84" y="640" font-family="Segoe UI" font-size="13" fill="#C4D9EC">实时湿度 · 一键浇水 · 任意外网可用</text>
+    </g>
+  <g id="shot-lan" data-pptx-bounds="460 226 380 420">
+    <rect x="460" y="226" width="380" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="460" y="226" width="380" height="4" fill="#FFD9A0"/>
+    <image href="../images/lan_web_top.png" x="470" y="258" width="360" height="107" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="470" y="258" width="360" height="107" fill="none" stroke="#FFD9A0" stroke-width="1.5"/>
+    <text x="484" y="492" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#FFD9A0" letter-spacing="2">LAN FALLBACK (ESP32-BUILT)</text>
+    <text x="484" y="522" font-family="Segoe UI" font-size="15" fill="#C4D9EC">Soil moisture · light raw, read directly<tspan x="484" dy="24">phone joins the same LAN, open the browser</tspan><tspan x="484" dy="24">no cloud, no internet, no dependency</tspan></text>
+    <text x="484" y="628" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">SHOT 11-19 · LAN test address</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="870 226 350 434">
+    <rect x="870" y="226" width="350" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="870" y="226" width="350" height="4" fill="#7AD6A8"/>
+    <text x="894" y="262" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7AD6A8" letter-spacing="3">WHY KEEP A FALLBACK</text>
+    <text x="894" y="300" font-family="Segoe UI" font-size="16" fill="#C4D9EC">Cloud platforms go down, routers reboot —<tspan x="894" dy="24">把“能不能看到数据”押在</tspan><tspan x="894" dy="24">任何一家的云上，都是把</tspan><tspan x="894" dy="24">机器to someone else.</tspan></text>
+    <line x1="894" y1="442" x2="1196" y2="442" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="894" y="484" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="2">THE THREE ENTRIES</text>
+    <text x="894" y="642" font-family="Segoe UI" font-size="15" fill="#C4D9EC">① 小程序<tspan dx="14">② 局域网页</tspan><tspan dx="14">③ 机上 OLED</tspan></text>
+    <image href="../images/bemfa_console.png" x="894" y="400" width="302" height="169" preserveAspectRatio="xMidYMid meet"/><rect x="894" y="400" width="302" height="169" fill="none" stroke="#9CC4E8" stroke-width="1.5"/><text x="894" y="588" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">Bemfa console · two topics<tspan x="894" dy="20">up cYQ9… · down 4QT4…</tspan></text></g>
+  <g id="footer" data-pptx-bounds="60 660 1160 25">
+    <text x="60" y="678" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">CONTROL: mini-program → Bemfa MQTT (two topics, up &amp; down) → ESP32, ~2 s total. FALLBACK: same LAN → ESP32 built-in HTTP (access token).</text>
+    <text x="1220" y="678" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">13 / 23</text>
+  </g>
+</svg>

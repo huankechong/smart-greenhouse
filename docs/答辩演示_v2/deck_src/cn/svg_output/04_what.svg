@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-04a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第一幕 <tspan fill="#E8835C">·</tspan> 它能跑</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 04/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 600 130">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">我们造了什么</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="33" font-weight="bold" fill="#FFFFFF">一台摆在桌面上的机器，<tspan x="60" dy="42">替你把植物养活。</tspan></text>
+  </g>
+  <g id="photo-device" data-pptx-bounds="668 115 552 335">
+    <image href="../images/device.jpg" x="680" y="120" width="540" height="304" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="680" y="120" width="540" height="304" fill="none" stroke="#9CC4E8" stroke-width="1"/>
+    <text x="680" y="442" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">整机实装 · 2026-11</text>
+  </g>
+  <g id="stage-sense" data-pptx-bounds="60 255 600 55">
+    <rect x="60" y="256" width="4" height="52" fill="#E8835C"/>
+    <text x="84" y="280" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">01</text>
+    <text x="132" y="282" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF" letter-spacing="1">感知</text>
+    <text x="230" y="282" font-family="Segoe UI" font-size="19" fill="#C4D9EC">土壤湿度 + 光照 + 温湿度</text>
+  </g>
+  <g id="stage-decide" data-pptx-bounds="60 329 600 55">
+    <rect x="60" y="330" width="4" height="52" fill="#E8835C"/>
+    <text x="84" y="354" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">02</text>
+    <text x="132" y="356" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF" letter-spacing="1">决策</text>
+    <text x="230" y="356" font-family="Segoe UI" font-size="19" fill="#C4D9EC">五态状态机——两个 bug 藏身处</text>
+  </g>
+  <g id="stage-act" data-pptx-bounds="60 403 600 55">
+    <rect x="60" y="404" width="4" height="52" fill="#E8835C"/>
+    <text x="84" y="428" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">03</text>
+    <text x="132" y="430" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF" letter-spacing="1">执行</text>
+    <text x="230" y="430" font-family="Segoe UI" font-size="19" fill="#C4D9EC">继电器 + 水泵 · 2 秒 ≈ 64 ml · 浮球守护</text>
+  </g>
+  <g id="stage-report" data-pptx-bounds="60 477 600 55">
+    <rect x="60" y="478" width="4" height="52" fill="#E8835C"/>
+    <text x="84" y="502" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">04</text>
+    <text x="132" y="504" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF" letter-spacing="1">上报</text>
+    <text x="230" y="504" font-family="Segoe UI" font-size="19" fill="#C4D9EC">OLED · MQTT · 小程序 · 局域网兜底</text>
+  </g>
+  <g id="cell-layers" data-pptx-bounds="60 576 280 88">
+    <rect x="60" y="576" width="1" height="86" fill="#E8835C"/>
+    <rect x="62" y="576" width="1" height="86" fill="#E8835C"/>
+    <text x="86" y="612" font-family="Consolas, monospace" font-size="30" font-weight="bold" fill="#FFFFFF">4 <tspan fill="#FFD9A0" font-size="18">层</tspan></text>
+    <text x="86" y="640" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">四层解耦，各司其职</text>
+  </g>
+  <g id="cell-states" data-pptx-bounds="352 576 290 88">
+    <rect x="352" y="576" width="1" height="86" fill="#A0C8EB" opacity="0.4"/>
+    <text x="378" y="612" font-family="Consolas, monospace" font-size="30" font-weight="bold" fill="#FFFFFF">5 <tspan fill="#FFD9A0" font-size="18">态</tspan></text>
+    <text x="378" y="640" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">一个闭环，五条路径</text>
+  </g>
+  <g id="cell-parts" data-pptx-bounds="644 576 290 88">
+    <rect x="644" y="576" width="1" height="86" fill="#A0C8EB" opacity="0.4"/>
+    <text x="670" y="612" font-family="Consolas, monospace" font-size="30" font-weight="bold" fill="#FFFFFF">10 <tspan fill="#FFD9A0" font-size="18">件</tspan></text>
+    <text x="670" y="640" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">参数化 · 一次合位</text>
+  </g>
+  <g id="cell-cloud" data-pptx-bounds="936 576 344 88">
+    <rect x="936" y="576" width="1" height="86" fill="#A0C8EB" opacity="0.4"/>
+    <text x="962" y="612" font-family="Consolas, monospace" font-size="30" font-weight="bold" fill="#FFFFFF">0 <tspan fill="#FFD9A0" font-size="18">云依赖</tspan></text>
+    <text x="962" y="640" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">WiFi 挂了也不失明</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 684 1160 26">
+    <text x="60" y="702" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">* 底盘配合一次装配合位；水箱盖的 +12 mm 故事在第三幕</text>
+    <text x="1220" y="702" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">04 / 23</text>
+  </g>
+</svg>

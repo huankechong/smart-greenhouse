@@ -1,0 +1,2 @@
+[SPEAKER: YIN Tianwu · Slide 16]
+Thank you, Lu Peihan. The last act covers how we worked together first; the live demo comes at the very end. How four people built this together. 56 PRs, zero direct pushes to main. Branch names carry the author's role, r2-cloud, r4-report, so anyone can see who owned what. Members submit their own PRs. The lead only reviews and merges. And the branch ruleset enforces an approving review on every merge, including the lead's own.

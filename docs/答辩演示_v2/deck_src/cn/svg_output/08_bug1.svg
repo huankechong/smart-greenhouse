@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-08a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第二幕 <tspan fill="#E8835C">·</tspan> Bug 1 / 2 —— 10-20 代码审计发现</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 08/23 · AR10-H1</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 660 130">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">连浇计数器</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">安全上限一直都在。<tspan x="60" dy="42" fill="#7FA8CE">它一次都没执行过。</tspan></text>
+  </g>
+  <g id="anchor-inequality" data-pptx-bounds="60 270 560 220">
+    <text x="60" y="380" font-family="Consolas, monospace" font-size="120" font-weight="bold" fill="#E8835C" letter-spacing="-4">1 ≥ 6</text>
+    <text x="60" y="424" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF">恒为假。</text>
+    <text x="60" y="462" font-family="Segoe UI" font-size="19" fill="#C4D9EC">再浇分支忘了 <tspan font-family="Consolas, monospace" fill="#FFD9A0">waterRounds++</tspan>——永远卡在 1。</text>
+  </g>
+  <g id="loop-title" data-pptx-bounds="660 250 560 30">
+    <text x="660" y="272" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7FA8CE" letter-spacing="3">它卡死的那个循环</text>
+  </g>
+  <g id="loop-step-1" data-pptx-bounds="660 286 560 48">
+    <rect x="660" y="286" width="4" height="46" fill="#E8835C"/>
+    <text x="684" y="308" font-family="Consolas, monospace" font-size="16" fill="#FFD9A0">01</text>
+    <text x="726" y="310" font-family="Segoe UI" font-size="19" fill="#C4D9EC">土壤干 → <tspan font-weight="bold" fill="#FFFFFF">浇 2 秒</tspan> · 计数 = 1</text>
+  </g>
+  <g id="loop-step-2" data-pptx-bounds="660 340 560 48">
+    <rect x="660" y="340" width="4" height="46" fill="#E8835C"/>
+    <text x="684" y="362" font-family="Consolas, monospace" font-size="16" fill="#FFD9A0">02</text>
+    <text x="726" y="364" font-family="Segoe UI" font-size="19" fill="#C4D9EC">30 秒后：仍干 → <tspan font-weight="bold" fill="#FFFFFF">再浇一次</tspan></text>
+  </g>
+  <g id="loop-forever" data-pptx-bounds="660 394 560 48">
+    <rect x="660" y="394" width="4" height="46" fill="#E8835C" stroke-dasharray="4,4"/>
+    <text x="684" y="416" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#E8835C">……计数从不自增——无限循环</text>
+  </g>
+  <g id="loop-step-3" data-pptx-bounds="660 448 560 48">
+    <rect x="660" y="448" width="4" height="46" fill="#E8835C"/>
+    <text x="684" y="470" font-family="Consolas, monospace" font-size="16" fill="#FFD9A0">03</text>
+    <text x="726" y="472" font-family="Segoe UI" font-size="19" fill="#C4D9EC">冷却状态<tspan font-weight="bold" fill="#FFFFFF">不可达</tspan>——水泵无人约束</text>
+  </g>
+  <g id="before-bar" data-pptx-bounds="60 510 560 120">
+    <text x="60" y="530" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#E88A7A" letter-spacing="3">修复前 · 状态模拟</text>
+    <rect x="60" y="542" width="556" height="56" fill="#E8835C" fill-opacity="0.16"/>
+    <rect x="60" y="542" width="4" height="56" fill="#E88A7A"/>
+    <text x="88" y="578" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#E88A7A">20 次复测 → 20 次浇水 → 0 次冷却</text>
+    <text x="60" y="620" font-family="Segoe UI" font-size="16" fill="#7FA8CE">1L 水箱在连续误浇下三小时多抽干，花盆全程泡着。</text>
+  </g>
+  <g id="after-bar" data-pptx-bounds="664 510 556 120">
+    <text x="664" y="530" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#7AD6A8" letter-spacing="3">修复后 · v1.5，只加一行</text>
+    <rect x="664" y="542" width="556" height="56" fill="#7AD6A8" fill-opacity="0.12"/>
+    <rect x="664" y="542" width="4" height="56" fill="#7AD6A8"/>
+    <text x="692" y="578" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#7AD6A8">6 次浇水 → 强制冷却——每次都是</text>
+    <text x="664" y="620" font-family="Segoe UI" font-size="16" fill="#7FA8CE">同样的测试、同样恒干的传感器。上限成了上限。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 658 1160 24">
+    <text x="60" y="674" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">靠逐行状态审计发现——不是靠等它发作</text>
+    <text x="1220" y="674" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">08 / 23</text>
+  </g>
+</svg>

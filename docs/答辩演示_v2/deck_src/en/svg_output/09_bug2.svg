@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-09_bug2-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 2 <tspan fill="#E8835C">·</tspan> BUG 02 OF 2 — FOUND BY AUDIT, OCT 20</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 09/23 · AR10-M1</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">THE FLOAT-SWITCH GUARD</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">The low-water guard had a 33-second blind window —</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#7FA8CE">and the first fix made half of it worse.</text>
+  </g>
+  <g id="timeline" data-pptx-bounds="60 235 1160 140">
+    <text x="60" y="262" font-family="Segoe UI" font-size="18" fill="#C4D9EC">One watering cycle, to scale (≈ 35 s):</text>
+    <line x1="60" y1="330" x2="1200" y2="330" stroke="#A0C8EB" stroke-width="3" opacity="0.3"/>
+    <rect x="60" y="322" width="120" height="16" fill="#7AD6A8"/>
+    <rect x="180" y="322" width="330" height="16" fill="#E88A7A"/>
+    <rect x="510" y="322" width="120" height="16" fill="#7AD6A8"/>
+    <text x="60" y="312" font-family="Consolas, monospace" font-size="13" fill="#FFD9A0">0 s</text>
+    <text x="180" y="312" font-family="Consolas, monospace" font-size="13" fill="#FFD9A0">2 s — recheck starts</text>
+    <text x="510" y="312" font-family="Consolas, monospace" font-size="13" fill="#FFD9A0">32 s</text>
+    <text x="60" y="364" font-family="Consolas, monospace" font-size="14" fill="#7AD6A8">GUARD ON</text>
+<text x="200" y="364" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#E88A7A">33 s unguarded — the pump keeps running</text>
+    <text x="510" y="364" font-family="Consolas, monospace" font-size="14" fill="#7AD6A8">GUARD ON</text>
+  </g>
+  <g id="cause-box" data-pptx-bounds="60 410 556 170">
+    <rect x="60" y="410" width="556" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="410" width="4" height="170" fill="#E8835C"/>
+    <text x="92" y="446" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#FFD9A0" letter-spacing="3">ROOT CAUSE</text>
+    <text x="92" y="478" font-family="Segoe UI" font-size="19" fill="#C4D9EC">The float check lived <tspan font-weight="bold" fill="#FFFFFF">only inside the "watering"</tspan></text>
+    <text x="92" y="504" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">state</tspan>. The 30 s recheck window — state 2 — never</text>
+    <text x="92" y="530" font-family="Segoe UI" font-size="19" fill="#C4D9EC">looked at it. Water could drop to zero mid-recheck</text>
+    <text x="92" y="556" font-family="Segoe UI" font-size="19" fill="#C4D9EC">and nothing would care.</text>
+  </g>
+  <g id="fix-box" data-pptx-bounds="664 410 556 170">
+    <rect x="664" y="410" width="556" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="664" y="410" width="4" height="170" fill="#E8835C"/>
+    <text x="696" y="446" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#FFD9A0" letter-spacing="3">THE FIX: BACKFIRE, THEN REAL ONE</text>
+    <text x="696" y="478" font-family="Segoe UI" font-size="19" fill="#C4D9EC">First attempt gated recheck on <tspan font-family="Consolas, monospace" fill="#FFD9A0">relayIsOn()</tspan> — but</text>
+    <text x="696" y="504" font-family="Segoe UI" font-size="19" fill="#C4D9EC">the relay is <tspan font-weight="bold" fill="#FFFFFF">off</tspan> during recheck by definition: that branch</text>
+    <text x="696" y="530" font-family="Segoe UI" font-size="19" fill="#C4D9EC">became dead code. v1.5.1: guard moved <tspan font-weight="bold" fill="#FFFFFF">above the</tspan></text>
+    <text x="696" y="556" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">dispatcher</tspan> — three active states, one gate.</text>
+  </g>
+  <g id="lesson" data-pptx-bounds="60 606 1160 66">
+    <rect x="60" y="606" width="1160" height="66" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="606" width="4" height="66" fill="#E8835C"/>
+    <text x="92" y="632" font-family="Segoe UI" font-size="19" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">Pattern:</tspan> a guard inside one state protects one state. Move it above the dispatcher,</text>
+    <text x="92" y="658" font-family="Segoe UI" font-size="19" fill="#FFFFFF">and it protects all of them — that one-line move closed the 33-second hole.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 684 1160 25">
+    <text x="60" y="700" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">VERIFIED BY FOUR-SCENARIO STATE-MACHINE SIMULATION (AR10) — INCLUDING "FLOAT DROPS DURING RECHECK"</text>
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">09 / 23</text>
+  </g>
+</svg>

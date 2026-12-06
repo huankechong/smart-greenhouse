@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-20_limit-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> WHAT IT CAN'T DO YET</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 20/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">LIMITATIONS · STATED PLAINLY</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">Three things we know are wrong —</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#7FA8CE">and exactly why.</text>
+  </g>
+  <g id="limit-1" data-pptx-bounds="60 252 1160 104">
+    <rect x="60" y="252" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="284" font-family="Consolas, monospace" font-size="18" fill="#E8835C">L1</text>
+    <text x="140" y="284" font-family="Segoe UI" font-size="20" font-weight="bold" fill="#FFFFFF">Night light channel is blind</text>
+    <text x="140" y="312" font-family="Segoe UI" font-size="18" fill="#C4D9EC">The photoresistor divider saturates in the dark: <tspan font-weight="bold" fill="#FFFFFF">75.7% of samples ≥4000</tspan> (71.4% pinned at 4095).</text>
+    <text x="140" y="338" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Daytime is valid; night can't tell "dark" from "very dark". Fix: pull-up resize, or BH1750 digital sensor.</text>
+  </g>
+  <g id="limit-2" data-pptx-bounds="60 380 1160 104">
+    <rect x="60" y="380" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="412" font-family="Consolas, monospace" font-size="18" fill="#E8835C">L2</text>
+    <text x="140" y="412" font-family="Segoe UI" font-size="20" font-weight="bold" fill="#FFFFFF">Soil readings drift with temperature</text>
+    <text x="140" y="440" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Capacitive soil sensors drift as temperature changes; ours has <tspan font-weight="bold" fill="#FFFFFF">no compensation</tspan> — and the</text>
+    <text x="140" y="466" font-family="Segoe UI" font-size="18" fill="#C4D9EC">DHT11 sits in the air, not the soil. A 5% swing on hot afternoons is plausible.</text>
+  </g>
+  <g id="limit-3" data-pptx-bounds="60 508 1160 104">
+    <rect x="60" y="508" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="540" font-family="Consolas, monospace" font-size="18" fill="#E8835C">L3</text>
+    <text x="140" y="540" font-family="Segoe UI" font-size="20" font-weight="bold" fill="#FFFFFF">Prototype wiring, not product wiring</text>
+    <text x="140" y="568" font-family="Segoe UI" font-size="18" fill="#C4D9EC">The breadboard is a prototype platform — <tspan font-weight="bold" fill="#FFFFFF">its GND rail failed once</tspan> (hour 14.5). A PCB, or</text>
+    <text x="140" y="594" font-family="Segoe UI" font-size="18" fill="#C4D9EC">soldered rails, removes the class of failure entirely. Also: no OTA — fixes need a USB cable.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">EVERY LIMITATION ABOVE HAS A NAMED FIX IN THE REPORT'S FUTURE-WORK — NONE IS UNKNOWN</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">20 / 23</text>
+  </g>
+</svg>

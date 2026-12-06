@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-13a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 3D 打印的身体</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 14/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 590 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">实测，不臆测</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">十个参数化零件——<tspan x="60" dy="40" fill="#7FA8CE">和商品页上一个 12 mm 的谎言。</tspan></text>
+  </g>
+  <g id="photo-top" data-pptx-bounds="664 115 556 335">
+    <image href="../images/top.jpg" x="680" y="120" width="540" height="304" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="680" y="120" width="540" height="304" fill="none" stroke="#9CC4E8" stroke-width="1"/>
+    <text x="680" y="442" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">俯视 · 底盘 + 水箱装配</text>
+  </g>
+  <g id="fact-136" data-pptx-bounds="60 250 590 126">
+    <rect x="60" y="250" width="4" height="110" fill="#E8835C"/>
+    <text x="84" y="288" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">136 → 124 <tspan fill="#FFD9A0" font-size="20">mm</tspan></text>
+    <text x="84" y="316" font-family="Segoe UI" font-size="17" fill="#C4D9EC">水箱商品页写<tspan font-weight="bold" fill="#FFFFFF">上径 φ136</tspan>。卡尺量出 <tspan font-weight="bold" fill="#FFFFFF">φ124</tspan>——136 把</text>
+    <text x="84" y="342" font-family="Segoe UI" font-size="17" fill="#C4D9EC">提手座算进去了。照商品页印的盖子会直接掉进水箱。</text>
+  </g>
+  <g id="fact-100" data-pptx-bounds="60 384 590 115">
+    <rect x="60" y="384" width="4" height="110" fill="#E8835C"/>
+    <text x="84" y="422" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">100 <tspan fill="#FFD9A0" font-size="20">%</tspan></text>
+    <text x="84" y="450" font-family="Segoe UI" font-size="17" fill="#C4D9EC">10 个生产件全部由 <tspan font-weight="bold" fill="#FFFFFF">Python 参数化脚本</tspan>生成——</text>
+    <text x="84" y="476" font-family="Segoe UI" font-size="17" fill="#C4D9EC">从不手改 STL。改尺寸 = 改一个参数，重跑脚本。</text>
+  </g>
+  <g id="fact-10" data-pptx-bounds="60 518 590 72">
+    <rect x="60" y="518" width="4" height="72" fill="#E8835C"/>
+    <text x="84" y="552" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">10 / 10 <tspan fill="#FFD9A0" font-size="20">已打印</tspan></text>
+    <text x="84" y="580" font-family="Segoe UI" font-size="17" fill="#C4D9EC">全部生产件在实验室拓竹 X2D 上打印完成（06c ×2 → 11 实体）。</text>
+  </g>
+  <g id="cells" data-pptx-bounds="660 470 560 140">
+    <text x="680" y="500" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">338 <tspan fill="#FFD9A0" font-size="15">克</tspan></text>
+    <text x="680" y="524" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">首版 9 件切片合计——历史基线</text>
+    <text x="960" y="500" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">8.6 <tspan fill="#FFD9A0" font-size="15">小时</tspan></text>
+    <text x="960" y="524" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">首版切片合计（口径表 §三）</text>
+    <text x="680" y="576" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">±0.2 <tspan fill="#FFD9A0" font-size="15">mm</tspan></text>
+    <text x="680" y="600" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">槽位公差全部保持</text>
+    <text x="960" y="576" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">一次 <tspan fill="#FFD9A0" font-size="15">合位</tspan></text>
+    <text x="960" y="600" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">底盘配合首次装配</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">逐件打印日志：docs/打印日志 · 成品照：PR #39 图集</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">14 / 23</text>
+  </g>
+</svg>

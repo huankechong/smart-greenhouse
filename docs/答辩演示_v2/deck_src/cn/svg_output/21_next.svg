@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-21a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">下一步 <tspan fill="#E8835C">·</tspan> 三个已定方案的修复</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 21/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 95">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">未来工作 · 有边界，不空谈</text>
+  </g>
+  <g id="next-1" data-pptx-bounds="60 230 360 360">
+    <rect x="60" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="84" y="266" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">方向 1 · 硬件</text>
+    <text x="84" y="304" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF">BH1750 光照传感器</text>
+    <text x="84" y="342" font-family="Segoe UI" font-size="16" fill="#C4D9EC">把会饱和的分压电路换成<tspan x="84" dy="26">数字照度计——特意选了</tspan><tspan x="84" dy="26">I2C 0x23 地址，不与 OLED</tspan><tspan x="84" dy="26">的 0x3C 冲突。夜间盲区</tspan><tspan x="84" dy="26">从根上消掉。</tspan></text>
+    <text x="84" y="556" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">≈ ¥10 · 一个下午</text>
+  </g>
+  <g id="next-2" data-pptx-bounds="460 230 360 360">
+    <rect x="460" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="460" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="484" y="266" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">方向 2 · 固件</text>
+    <text x="484" y="304" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF">土壤温度补偿</text>
+    <text x="484" y="342" font-family="Segoe UI" font-size="16" fill="#C4D9EC">把 DHT11（之后换土用热<tspan x="484" dy="26">敏电阻）作为第二输入引入</tspan><tspan x="484" dy="26">湿度曲线。温度本来就每</tspan><tspan x="484" dy="26">10 秒记录一次——修正表</tspan><tspan x="484" dy="26">可以用已有数据建。</tspan></text>
+    <text x="484" y="556" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">只改固件 · 数据已收好</text>
+  </g>
+  <g id="next-3" data-pptx-bounds="860 230 360 360">
+    <rect x="860" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="860" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="884" y="266" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">方向 3 · 平台</text>
+    <text x="884" y="304" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF">焊接轨 + OTA</text>
+    <text x="884" y="342" font-family="Segoe UI" font-size="16" fill="#C4D9EC">离开面包板换焊接洞洞板<tspan x="884" dy="26">（提高接触可靠性），</tspan><tspan x="884" dy="26">再开 ESP32 OTA——修 bug</tspan><tspan x="884" dy="26">不用再插 USB 线搬机器。</tspan></text>
+    <text x="884" y="556" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">≈ ¥20 · 约束 15% Flash 余量</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 645 1160 25">
+    <text x="60" y="662" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">优先级按"在真实家庭里什么会先坏"排——不按什么好玩排</text>
+    <text x="1220" y="662" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">21 / 23</text>
+  </g>
+</svg>

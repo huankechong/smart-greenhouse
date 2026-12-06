@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-16_gh_story-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> THE GITHUB STORY</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 16/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 700 130">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">HOW FOUR PEOPLE + ONE REPO STAYED SANE</text>
+    <text x="60" y="176" font-family="Segoe UI" font-size="40" font-weight="bold" fill="#FFFFFF">56 pull requests,</text>
+    <text x="60" y="222" font-family="Segoe UI" font-size="40" font-weight="bold" fill="#FFFFFF">zero direct pushes to main.</text>
+  </g>
+  <g id="stat-prs" data-pptx-bounds="60 268 280 130">
+    <rect x="60" y="268" width="266" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="268" width="266" height="4" fill="#E8835C"/>
+    <text x="84" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">56</text>
+    <text x="84" y="360" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">PRs · NOV 7 → 25</text>
+  </g>
+  <g id="stat-users" data-pptx-bounds="345 268 310 130">
+    <rect x="350" y="268" width="266" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="350" y="268" width="266" height="4" fill="#E8835C"/>
+    <text x="374" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">4</text>
+    <text x="374" y="360" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">R1 42 · R4 8 · R2 5 · R3 1</text>
+  </g>
+  <g id="stat-review" data-pptx-bounds="660 268 285 130">
+    <rect x="640" y="268" width="266" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="640" y="268" width="266" height="4" fill="#E8835C"/>
+    <text x="664" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">100<tspan fill="#FFD9A0" font-size="26">%</tspan></text>
+    <text x="664" y="360" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">ALL REVIEWED · ENFORCED</text>
+  </g>
+  <g id="stat-days" data-pptx-bounds="950 268 270 130">
+    <rect x="930" y="268" width="290" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="930" y="268" width="290" height="4" fill="#E8835C"/>
+    <text x="954" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">21 <tspan fill="#FFD9A0" font-size="26">days</tspan></text>
+    <text x="954" y="360" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">REPO INIT → REPORT MERGE</text>
+  </g>
+  <g id="repo-qr" data-pptx-bounds="1098 428 152 176">
+    <image href="../images/repo_qr.png" x="1108" y="428" width="132" height="132" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="1108" y="428" width="132" height="132" fill="none" stroke="#A0C8EB" stroke-width="1"/>
+    <text x="1174" y="586" text-anchor="middle" font-family="Segoe UI" font-size="13" fill="#7FA8CE">SCAN FOR REPO</text>
+  </g>
+  <g id="rule-1" data-pptx-bounds="60 432 1000 82">
+    <rect x="60" y="432" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="458" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">RULE 1</text>
+    <text x="88" y="482" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">Branch names carry the author's role:</tspan> <tspan font-family="Consolas, monospace" fill="#FFD9A0">r2-cloud-1109</tspan>,<tspan x="88" dy="28"><tspan font-family="Consolas, monospace" fill="#FFD9A0">r4-report-v3</tspan> — six months later, anyone can tell.</tspan></text>
+  </g>
+  <g id="rule-2" data-pptx-bounds="60 514 1000 82">
+    <rect x="60" y="514" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="540" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">RULE 2</text>
+    <text x="88" y="564" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">Members submit their own PRs.</tspan> The lead reviews and merges —<tspan x="88" dy="28">authorship stays honest.</tspan></text>
+  </g>
+  <g id="rule-3" data-pptx-bounds="60 596 1000 78">
+    <rect x="60" y="596" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="622" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">RULE 3</text>
+    <text x="88" y="640" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">Every merge needs an approving review</tspan> — including the<tspan x="88" dy="26">lead's own. The ruleset enforces it.</tspan></text>
+  </g>
+    <g id="footer" data-pptx-bounds="60 682 1160 25">
+    <text x="60" y="700" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">REPO: GITHUB.COM/HUANKECHONG/SMART-GREENHOUSE · RULESET: PROTECT-MAIN, NOV 7</text>
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">16 / 23</text>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-05a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第一幕 <tspan fill="#E8835C">·</tspan> 它怎么决策</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 05/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">大脑：五个状态</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">每条控制路径都被拆开——<tspan x="60" dy="40">所以每条路径都能被单独验证。</tspan></text>
+  </g>
+  <g id="state-monitor" data-pptx-bounds="60 270 212 170">
+    <rect x="60" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="80" y="302" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">S0</text>
+    <text x="80" y="334" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF" letter-spacing="2">待命</text>
+    <text x="80" y="366" font-family="Segoe UI" font-size="16" fill="#C4D9EC">每秒读传感器<tspan x="80" dy="24">OLED + MQTT 上报</tspan><tspan x="80" dy="24">什么都不动</tspan></text>
+  </g>
+  <g id="edge-1" data-pptx-bounds="274 292 24 30">
+    </g>
+  <g id="state-watering" data-pptx-bounds="300 270 212 170">
+    <rect x="300" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="300" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="320" y="302" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">S1</text>
+    <text x="320" y="334" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF" letter-spacing="2">浇水</text>
+    <text x="320" y="366" font-family="Segoe UI" font-size="16" fill="#C4D9EC">土壤 &lt; 15% 吸合继电器<tspan x="320" dy="24">泵 2 秒 ≈ 64 ml</tspan><tspan x="320" dy="24">浮球可中断</tspan></text>
+  </g>
+  <g id="edge-2" data-pptx-bounds="514 292 24 30">
+    </g>
+  <g id="state-recheck" data-pptx-bounds="540 270 212 170">
+    <rect x="540" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="540" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="560" y="302" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">S2</text>
+    <text x="560" y="334" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF" letter-spacing="2">复测</text>
+    <text x="560" y="366" font-family="Segoe UI" font-size="16" fill="#C4D9EC">等 30 秒让水渗匀<tspan x="560" dy="24">仍干 → 下一轮</tspan><tspan x="560" dy="24">（至多 6 轮）</tspan></text>
+  </g>
+  <g id="edge-3" data-pptx-bounds="754 292 24 30">
+    </g>
+  <g id="state-manual" data-pptx-bounds="780 270 212 170">
+    <rect x="780" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="780" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="800" y="302" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">S3</text>
+    <text x="800" y="334" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF" letter-spacing="2">手动</text>
+    <text x="800" y="366" font-family="Segoe UI" font-size="16" fill="#C4D9EC">小程序按钮触发<tspan x="800" dy="24">经 MQTT 浇 2 秒</tspan><tspan x="800" dy="24">自动回写关闭</tspan></text>
+  </g>
+  <g id="edge-4" data-pptx-bounds="994 292 24 30">
+    </g>
+  <g id="state-cooldown" data-pptx-bounds="1020 270 200 170">
+    <rect x="1020" y="270" width="200" height="170" fill="#E8835C" fill-opacity="0.08" stroke="#E8835C" stroke-width="1"/>
+    <rect x="1020" y="270" width="200" height="4" fill="#E8835C"/>
+    <text x="1040" y="302" font-family="Consolas, monospace" font-size="14" fill="#E88A7A">S4</text>
+    <text x="1040" y="334" font-family="Segoe UI" font-size="26" font-weight="bold" fill="#FFFFFF" letter-spacing="2">冷却</text>
+    <text x="1040" y="366" font-family="Segoe UI" font-size="16" fill="#C4D9EC">6 轮未恢复 → 停 10 分<tspan x="1040" dy="24">怀疑传感器</tspan><tspan x="1040" dy="24">不怀疑植物</tspan></text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 510 1160 110">
+    <rect x="60" y="510" width="1160" height="110" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="510" width="4" height="110" fill="#E8835C"/>
+    <text x="92" y="556" font-family="Segoe UI" font-size="21" fill="#FFFFFF">为什么要五个状态？因为<tspan font-weight="bold" fill="#E8835C">"再浇一次"和"为安全停下"</tspan></text>
+    <text x="92" y="590" font-family="Segoe UI" font-size="21" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">绝不能共用一个分支</tspan>——共用了，一个的 bug 会藏进另一个里。第二幕讲的就是这个。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">参数：15% / 2 秒 / 30 秒 / 6 轮 / 10 分钟——全部标定与试验确定</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">05 / 23</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-17_gh_review-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> ONE REVIEW, END TO END</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 17/23 · PR #24</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">PULL REQUEST #24 · NOV 12–13 · R4'S REPORT</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">The reviewer found four template violations.</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#7FA8CE">The report today is the fixed version.</text>
+  </g>
+  <g id="review-box" data-pptx-bounds="60 240 1160 390">
+    <text x="92" y="278" font-family="Consolas, monospace" font-size="18" fill="#FFD9A0">docs: [R4] 实验报告按 BiUH 官方模板重排 — r4-report-v3 → main</text>
+    <text x="1190" y="278" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">5 commits · merged after review</text>
+    <line x1="60" y1="294" x2="1220" y2="294" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="92" y="330" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">REVIEW</text>
+    <text x="230" y="330" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#E88A7A">❌ Evaluation form mismatch.</tspan> Template requires one self-assessment table per student.</text>
+    <line x1="60" y1="348" x2="1220" y2="348" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="382" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">REVIEW</text>
+    <text x="230" y="382" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFD9A0">⚠ Dividers missing · cover roster missing · footer field lost.</tspan></text>
+    <line x1="60" y1="400" x2="1220" y2="400" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="434" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">R4</text>
+    <text x="230" y="434" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">All fixed on the same branch</tspan> — re-reviewed, then merged.</text>
+    <line x1="60" y1="452" x2="1220" y2="452" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="486" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">LATER</text>
+    <text x="230" y="486" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Final polish landed in follow-up PRs #55 / #56.</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 648 930 54">
+    <rect x="60" y="650" width="1160" height="52" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="650" width="4" height="52" fill="#E8835C"/>
+    <text x="92" y="674" font-family="Segoe UI" font-size="18" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">Why this one page:</tspan> a reviewer who read the template line by line, an author who fixed before merge —</text>
+    <text x="92" y="696" font-family="Segoe UI" font-size="18" fill="#FFFFFF">and a public record of the whole exchange on GitHub.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 701 220 19">
+    <text x="1220" y="712" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">17 / 23</text>
+  </g>
+</svg>

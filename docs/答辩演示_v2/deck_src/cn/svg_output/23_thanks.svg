@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="ending">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-22a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">智能花房养护站 <tspan fill="#E8835C">·</tspan> 期末项目</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 23/23</text>
+  </g>
+  <g id="thanks" data-pptx-bounds="240 230 800 130">
+    <text x="640" y="330" text-anchor="middle" font-family="Segoe UI" font-size="76" font-weight="bold" fill="#FFFFFF" letter-spacing="8">谢谢大家。</text>
+  </g>
+  <g id="sub-line" data-pptx-bounds="140 360 1000 50">
+    <text x="640" y="390" text-anchor="middle" font-family="Segoe UI" font-size="26" font-weight="300" fill="#7FA8CE" letter-spacing="2">植物还活着。仓库里有全部证据。</text>
+  </g>
+  <g id="rule" data-pptx-bounds="580 440 120 3">
+    <rect x="580" y="440" width="120" height="3" fill="#E8835C"/>
+  </g>
+  <g id="names" data-pptx-bounds="140 480 1000 40">
+    <text x="640" y="500" text-anchor="middle" font-family="Segoe UI" font-size="22" fill="#C4D9EC" letter-spacing="4">刘俊博 · 鲁沛涵 · 周明希 · 殷天武</text>
+  </g>
+  <g id="repo" data-pptx-bounds="140 530 1000 40">
+    <text x="640" y="550" text-anchor="middle" font-family="Consolas, monospace" font-size="18" fill="#FFD9A0">github.com/huankechong/smart-greenhouse · 56 PRs · BIUH DT 2026</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 665 1160 25">
+    <text x="1220" y="682" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">23 / 23</text>
+  </g>
+</svg>

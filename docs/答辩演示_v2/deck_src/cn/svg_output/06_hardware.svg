@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-06a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第一幕 <tspan fill="#E8835C">·</tspan> 硬件与成本</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 06/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 890 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">物料清单</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="33" font-weight="bold" fill="#FFFFFF">一整套感知加浇水的系统，<tspan x="60" dy="42">比一本教材还便宜。</tspan></text>
+  </g>
+  <g id="bom-table" data-pptx-bounds="60 240 880 280">
+    <text x="60" y="266" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#7FA8CE" letter-spacing="2">部件</text>
+    <text x="560" y="266" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#7FA8CE" letter-spacing="2">数量</text>
+    <text x="660" y="266" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#7FA8CE" letter-spacing="2">来源</text>
+    <text x="830" y="266" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#7FA8CE" letter-spacing="2">费用</text>
+    <line x1="60" y1="278" x2="940" y2="278" stroke="#A0C8EB" stroke-width="2" opacity="0.5"/>
+    <text x="60" y="304" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">ESP32 开发板（30 脚，CH340）</text><text x="560" y="304" font-family="Segoe UI" font-size="18" fill="#C4D9EC">1</text><text x="660" y="304" font-family="Segoe UI" font-size="18" fill="#C4D9EC">自购</text><text x="830" y="304" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFD9A0">¥14.17</text>
+    <line x1="60" y1="316" x2="940" y2="316" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="342" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">土壤 + 光照 + DHT11 + OLED + 继电器 + 杜邦线 + 面包板</text><text x="560" y="342" font-family="Segoe UI" font-size="18" fill="#C4D9EC">套</text><text x="660" y="342" font-family="Segoe UI" font-size="18" fill="#C4D9EC">实验室</text><text x="830" y="342" font-family="Segoe UI" font-size="18" fill="#C4D9EC">—</text>
+    <line x1="60" y1="354" x2="940" y2="354" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="380" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">USB 底吸泵 + 硅胶管</text><text x="560" y="380" font-family="Segoe UI" font-size="18" fill="#C4D9EC">1</text><text x="660" y="380" font-family="Segoe UI" font-size="18" fill="#C4D9EC">自购</text><text x="830" y="380" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFD9A0">¥13.5</text>
+    <line x1="60" y1="392" x2="940" y2="392" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="418" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">水箱 ¥2.55 · 花盆 ¥3.89 · 土 ¥3.54（约 1 L）</text><text x="560" y="418" font-family="Segoe UI" font-size="18" fill="#C4D9EC">1</text><text x="660" y="418" font-family="Segoe UI" font-size="18" fill="#C4D9EC">自购</text><text x="830" y="418" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFD9A0">¥9.98</text>
+    <line x1="60" y1="430" x2="940" y2="430" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="456" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">万可连接器 + pigtail</text><text x="560" y="456" font-family="Segoe UI" font-size="18" fill="#C4D9EC">套</text><text x="660" y="456" font-family="Segoe UI" font-size="18" fill="#C4D9EC">自购</text><text x="830" y="456" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFD9A0">¥7.18</text>
+    <line x1="60" y1="468" x2="940" y2="468" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="494" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#FFFFFF">3D 打印件（10 设计，11 实体）</text><text x="560" y="494" font-family="Segoe UI" font-size="18" fill="#C4D9EC">11</text><text x="660" y="494" font-family="Segoe UI" font-size="18" fill="#C4D9EC">实验室</text><text x="830" y="494" font-family="Segoe UI" font-size="18" fill="#C4D9EC">—</text>
+  </g>
+  <g id="cost-card" data-pptx-bounds="990 240 230 280">
+    <rect x="990" y="240" width="230" height="280" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="990" y="240" width="230" height="4" fill="#E8835C"/>
+    <text x="1014" y="310" font-family="Consolas, monospace" font-size="44" font-weight="bold" fill="#FFFFFF">≈¥45<tspan fill="#E8835C" font-size="26">.0</tspan></text>
+    <text x="1014" y="344" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">自购合计 · 预算 ¥150 内</text>
+    <text x="1014" y="384" font-family="Segoe UI" font-size="16" fill="#C4D9EC">传感器、继电器、<tspan x="1014" dy="26">OLED、打印由</tspan><tspan x="1014" dy="26">实验室提供——</tspan><tspan x="1014" dy="26">自购只有泵、水箱、</tspan><tspan x="1014" dy="26">花盆和接线。</tspan></text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 560 1160 80">
+    <rect x="60" y="560" width="1160" height="80" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="560" width="4" height="80" fill="#E8835C"/>
+    <text x="92" y="594" font-family="Segoe UI" font-size="20" fill="#FFFFFF">这个项目贵的从来不是钱——</text>
+    <text x="92" y="624" font-family="Segoe UI" font-size="20" font-weight="bold" fill="#E8835C">是打印时间和调试时间。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 668 1160 24">
+    <text x="60" y="684" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">按 2026-11 采购价 · 实验室提供项按课程口径计 ¥0</text>
+    <text x="1220" y="684" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">06 / 23</text>
+  </g>
+</svg>
