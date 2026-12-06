@@ -47,7 +47,7 @@ NODE="C:/Users/junbo/.workbuddy/binaries/node/versions/22.22.2-6/node.exe"
 # （旧 HTML 验证命令 verify_html.js 已随展示管线退役删除）
 ```
 
-- Arduino：`outputs/.tools/arduino-cli/arduino-cli.exe`（1.5.2-rc.1）+ **`esp32:esp32@3.3.12`**（fqbn `esp32:esp32:esp32`）。编译缓存被强杀损坏时用 `--build-path` 换新目录，别怀疑代码。
+- Arduino：`outputs/.tools/arduino-cli/arduino-cli.exe`（1.5.2-rc.1）+ **`esp32:esp32@3.3.12`**（fqbn `esp32:esp32:esp32`）。编译缓存被强杀损坏时用 `--build-path` 换新目录，别怀疑代码。**`--build-path` 目录用完必须删**：里面的 `.bin` / `.elf` / `sketch/config.h` 含 WiFi 密码与巴法云私钥明文（2026-12-06 在 `D:/tb_ar41/` 发现 74MB 这种残留，已清）。默认缓存目录同理，不要拷到别处。
 - 固件版本：**v1.9**（7 开关全开，最新编译 **1,122,800B / 85%**，余量 15%）。参数以源码为准：标定 **1855/857**、阈值 **15%**、自动 **2s**/手动 **2s**、I2C **100kHz**。⚠️ 加 OTA/TLS 前先估算体积。
 
 ### 4.0 core 3.x 的坑（必看）
