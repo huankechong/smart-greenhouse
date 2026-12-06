@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-06_hardware-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 1 <tspan fill="#E8835C">·</tspan> HARDWARE &amp; COST</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 06/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 890 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">THE BILL OF MATERIALS</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="34" font-weight="bold" fill="#FFFFFF">A full sensing-and-watering system</text>
+    <text x="60" y="212" font-family="Segoe UI" font-size="34" font-weight="bold" fill="#FFFFFF">for less than a textbook.</text>
+  </g>
+  <g id="bom-table" data-pptx-bounds="60 240 880 280">
+    <text x="60" y="266" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">PART</text>
+    <text x="560" y="266" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">QTY</text>
+    <text x="660" y="266" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">SOURCE</text>
+    <text x="830" y="266" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">COST</text>
+    <line x1="60" y1="278" x2="940" y2="278" stroke="#A0C8EB" stroke-width="2" opacity="0.5"/>
+    <text x="60" y="304" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">ESP32 DevKitC (30-pin, CH340)</text><text x="560" y="304" font-family="Segoe UI" font-size="19" fill="#C4D9EC">1</text><text x="660" y="304" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Self-bought</text><text x="830" y="304" font-family="Consolas, monospace" font-size="19" font-weight="bold" fill="#FFD9A0">¥14.17</text>
+    <line x1="60" y1="316" x2="940" y2="316" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="342" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">Soil moisture + light + DHT11 + OLED + relay</text><text x="560" y="342" font-family="Segoe UI" font-size="19" fill="#C4D9EC">set</text><text x="660" y="342" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Lab kit</text><text x="830" y="342" font-family="Segoe UI" font-size="19" fill="#C4D9EC">—</text>
+    <line x1="60" y1="354" x2="940" y2="354" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="380" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">USB bottom-pump + silicone tube</text><text x="560" y="380" font-family="Segoe UI" font-size="19" fill="#C4D9EC">1</text><text x="660" y="380" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Self-bought</text><text x="830" y="380" font-family="Consolas, monospace" font-size="19" font-weight="bold" fill="#FFD9A0">¥13.5</text>
+    <line x1="60" y1="392" x2="940" y2="392" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="418" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">Tank ¥2.55 · Pot ¥3.89 · Soil ¥3.54 (~1 L)</text><text x="560" y="418" font-family="Segoe UI" font-size="19" fill="#C4D9EC">1</text><text x="660" y="418" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Self-bought</text><text x="830" y="418" font-family="Consolas, monospace" font-size="19" font-weight="bold" fill="#FFD9A0">¥9.98</text>
+    <line x1="60" y1="430" x2="940" y2="430" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="456" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">WAGO connectors + pigtail</text><text x="560" y="456" font-family="Segoe UI" font-size="19" fill="#C4D9EC">set</text><text x="660" y="456" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Self-bought</text><text x="830" y="456" font-family="Consolas, monospace" font-size="19" font-weight="bold" fill="#FFD9A0">¥7.18</text>
+    <line x1="60" y1="468" x2="940" y2="468" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="494" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF">3D-printed parts (10 designs, 11 pcs)</text><text x="560" y="494" font-family="Segoe UI" font-size="19" fill="#C4D9EC">11</text><text x="660" y="494" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Lab printer</text><text x="830" y="494" font-family="Segoe UI" font-size="19" fill="#C4D9EC">—</text>
+  </g>
+  <g id="cost-card" data-pptx-bounds="990 240 230 280">
+    <rect x="990" y="240" width="230" height="280" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="990" y="240" width="230" height="4" fill="#E8835C"/>
+    <text x="1014" y="310" font-family="Consolas, monospace" font-size="44" font-weight="bold" fill="#FFFFFF">≈¥45<tspan fill="#E8835C" font-size="26">.0</tspan></text>
+    <text x="1014" y="344" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">SELF-BOUGHT · INSIDE ¥150</text>
+    <text x="1014" y="384" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Lab kit (sensors, relay,<tspan x="1014" dy="24">printer) was provided —</tspan><tspan x="1014" dy="24">the student-paid share</tspan><tspan x="1014" dy="24">is pump, tank, pot, wire.</tspan></text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 560 1160 80">
+    <rect x="60" y="560" width="1160" height="80" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="560" width="4" height="80" fill="#E8835C"/>
+    <text x="92" y="594" font-family="Segoe UI" font-size="20" fill="#FFFFFF">The expensive part of this project was never money —</text>
+    <text x="92" y="622" font-family="Segoe UI" font-size="20" font-weight="bold" fill="#E8835C">it was print time and debugging time.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 668 1160 24">
+    <text x="60" y="682" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">COSTS AT NOV 2026 PURCHASE PRICES · LAB-PROVIDED ITEMS COUNTED AS ¥0 BY COURSE POLICY</text>
+    <text x="1220" y="682" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">06 / 23</text>
+  </g>
+</svg>

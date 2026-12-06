@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-15a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">现场演示 <tspan fill="#E8835C">·</tspan> 真机，此刻</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 22/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 660 140">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">现场 · 真机，此刻</text>
+    <text x="60" y="176" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">让机器自己回答。<tspan x="60" dy="46">这盆土是干的——看 OLED。</tspan></text>
+  </g>
+  <g id="demo-step-1" data-pptx-bounds="60 280 610 48">
+    <rect x="60" y="280" width="4" height="44" fill="#E8835C"/>
+    <text x="84" y="306" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">01</text>
+    <text x="130" y="308" font-family="Segoe UI" font-size="20" fill="#C4D9EC">OLED 显示土壤 <tspan font-weight="bold" fill="#FFFFFF">&lt; 15%</tspan>——状态：待命</text>
+  </g>
+  <g id="demo-step-2" data-pptx-bounds="60 336 610 48">
+    <rect x="60" y="336" width="4" height="44" fill="#E8835C"/>
+    <text x="84" y="362" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">02</text>
+    <text x="130" y="364" font-family="Segoe UI" font-size="20" fill="#C4D9EC">下一次采样：进<tspan font-weight="bold" fill="#FFFFFF">浇水</tspan>态，继电器吸合，<tspan font-weight="bold" fill="#FFFFFF">浇 2 秒</tspan></text>
+  </g>
+  <g id="demo-step-3" data-pptx-bounds="60 392 610 48">
+    <rect x="60" y="392" width="4" height="44" fill="#E8835C"/>
+    <text x="84" y="418" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">03</text>
+    <text x="130" y="420" font-family="Segoe UI" font-size="20" fill="#C4D9EC">进<tspan font-weight="bold" fill="#FFFFFF">复测</tspan>态 · 静置 30 秒等水渗匀（期间讲原理）</text>
+  </g>
+  <g id="demo-step-4" data-pptx-bounds="60 448 610 48">
+    <rect x="60" y="448" width="4" height="44" fill="#E8835C"/>
+    <text x="84" y="474" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">04</text>
+    <text x="130" y="476" font-family="Segoe UI" font-size="20" fill="#C4D9EC">读数升但仍干 → 第 2 轮：<tspan font-weight="bold" fill="#FFFFFF">再浇 2 秒</tspan></text>
+  </g>
+  <g id="demo-step-5" data-pptx-bounds="60 504 610 48">
+    <rect x="60" y="504" width="4" height="44" fill="#E8835C"/>
+    <text x="84" y="530" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">05</text>
+    <text x="130" y="532" font-family="Segoe UI" font-size="20" fill="#C4D9EC">OLED 爬过 15% → 回<tspan font-weight="bold" fill="#FFFFFF">待命</tspan>态</text>
+  </g>
+  <g id="watch-panel" data-pptx-bounds="680 280 540 330">
+    <rect x="680" y="280" width="540" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="680" y="280" width="540" height="4" fill="#FFD9A0"/>
+    <text x="710" y="318" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="3">看什么</text>
+    <text x="710" y="352" font-family="Segoe UI" font-size="17" fill="#C4D9EC">触发条件</text><text x="1190" y="352" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#FFFFFF">土壤 &lt; 15%</text>
+    <line x1="710" y1="364" x2="1190" y2="364" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="710" y="390" font-family="Segoe UI" font-size="17" fill="#C4D9EC">每轮水量</text><text x="1190" y="390" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#FFFFFF">2 秒 ≈ 64 ml</text>
+    <line x1="710" y1="402" x2="1190" y2="402" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="710" y="428" font-family="Segoe UI" font-size="17" fill="#C4D9EC">轮间静置</text><text x="1190" y="428" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#FFFFFF">30 秒</text>
+    <line x1="710" y1="440" x2="1190" y2="440" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="710" y="466" font-family="Segoe UI" font-size="17" fill="#C4D9EC">守护</text><text x="1190" y="466" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#FFFFFF">浮球开关</text>
+    <line x1="710" y1="478" x2="1190" y2="478" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="710" y="504" font-family="Segoe UI" font-size="17" fill="#C4D9EC">轮数上限</text><text x="1190" y="504" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#FFFFFF">6 轮 → 冷却</text>
+    <text x="710" y="546" font-family="Segoe UI" font-size="16" fill="#7FA8CE"><tspan font-weight="bold" fill="#FFD9A0">如果它没浇水：</tspan>说明高于 15%——机器判断</text>
+    <text x="710" y="570" font-family="Segoe UI" font-size="16" fill="#7FA8CE">植物不需要水。<tspan font-weight="bold" fill="#FFD9A0">这个"拒绝"正是系统在正确工作。</tspan></text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">所有参数都是固件常量——第 11 页的 68 小时数据用的就是它们</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">22 / 23</text>
+  </g>
+</svg>

@@ -1,0 +1,140 @@
+[
+ [
+  1,
+  "刘俊博",
+  "各位老师早上好，我是刘俊博。这是我们的期末项目：一台会自己浇水的智能花房。\n\n先说一件事。这个项目大量用了 AI。但今天每个数字都是我们自己测的。AI 写，人测，人定。\n\n今天讲三件事：它怎么工作，它在哪儿坏过，我们怎么知道它修好了。",
+  "Good morning. I'm Liu Junbo. This is our final project: a smart greenhouse that waters itself.\n\nOne thing first. We used AI heavily. But every number you'll see today was measured by us. AI writes; humans measure and decide.\n\nThree things today: how it works, where it broke, and how we know it's fixed."
+ ],
+ [
+  2,
+  "刘俊博",
+  "四个人，四个角色，一个仓库。一条规矩：任何改动，评审通过才能合入。56 个 PR，没有例外。",
+  "Four people, four roles, one repo. One rule: nothing merges without review. 56 PRs, no exceptions."
+ ],
+ [
+  3,
+  "刘俊博",
+  "三幕。它能跑。它坏过。它被证明了。先看机器。",
+  "Three acts. It works. It broke. It's proven. Let's look at the machine."
+ ],
+ [
+  4,
+  "刘俊博",
+  "这是整机。四层：感知、决策、执行、上报。上报层有 OLED、小程序，还有局域网兜底，WiFi 挂了也不失明。",
+  "Here it is. Four layers: sense, decide, act, report. Reporting has OLED, a mini-program, and a LAN fallback that works without WiFi."
+ ],
+ [
+  5,
+  "刘俊博",
+  "五个状态。土壤低于 15% 浇 2 秒，等 30 秒复测，最多六轮。为什么拆五个？因为\"再浇一次\"和\"为安全停下\"不能共用一个分支。",
+  "Five states. Below 15 percent, water two seconds, wait thirty, up to six rounds. Why five? Because \"water again\" and \"stop for safety\" must never share one branch."
+ ],
+ [
+  6,
+  "刘俊博",
+  "自购约 45 块。贵的不是钱，是调试，光标定就返工两次。",
+  "Self-bought: about 45 yuan. The expensive part was never money; it was debugging. Calibration alone took two rounds."
+ ],
+ [
+  7,
+  "刘俊博",
+  "标定，是台架上能跑和花盆里能跑的分界线。\n\n第一次，干用空气，湿用湿巾裹着，2372 和 1050。都是错的。空气比任何土都干，真干透的土只读到 40%，高于阈值。系统看着正常，但永远不浇。植物悄悄渴死。\n\n修正，干用烘干的土 1855，湿用完全浸没 857。\n\n一个读到 40% 的静默失效，和一个健康系统，看起来一模一样。唯一的防御，是测真实的东西。",
+  "Calibration is the line between \"runs on the bench\" and \"runs in the pot.\"\n\nThe first time we did dry in air and wet in a damp wipe, 2372 and 1050. Both were wrong. Air is drier than any soil, so a truly dry pot only reads about 40 percent, well above the threshold. The system looks healthy, but it never waters. The plant quietly dies.\n\nThe fix was dry in oven-dried soil, 1855, and wet fully submerged, 857.\n\nA silent failure reading 40 percent looks exactly like a healthy system. The only defense is testing the real thing."
+ ],
+ [
+  8,
+  "刘俊博",
+  "第二幕。需求书有一条安全上限：连浇不超过六轮，六轮还干就停 10 分钟。从第一天就在代码里，一次没触发过。\n\n为什么？浇水时计数器置一。复测还干，再浇，但那个分支忘了给计数器加一。计数器永远是一，永远到不了冷却。穿着安全功能外衣的死代码。\n\n喂一个永远报干的传感器做模拟：修复前 20 次浇水、0 次冷却。修复后加了一行，六次浇水，然后冷却。",
+  "Act two. The spec says: no more than six rounds of watering, then stop ten minutes. That logic was in the code from day one. It never fired once.\n\nWhy? Water once, counter goes to one. Recheck dry, water again, but that branch forgot to increment. Counter stays at one. Cooldown unreachable. Dead code in a safety feature's clothes.\n\nWe simulated it with a sensor that always says dry: before, 20 waterings, zero cooldowns. After one line added: six waterings, then cooldown."
+ ],
+ [
+  9,
+  "刘俊博",
+  "第二个 bug。水位低，浇水必须停。但守护只写在浇水状态里。浇 2 秒有守护，30 秒复测没有。33 秒盲窗。\n\n第一次修复帮了倒忙：给复测加继电器门控，可复测时继电器本来就断开，条件恒假。正解是把守护搬到分发器之上，所有活动状态共用一道门。\n\n两个 bug 同一个规律：写在一个状态里的守护，只保护那一个状态。\n\n它有 bug，也真失效过。能不能跑得比一次演示更久？周明希讲数据。",
+  "Second bug. Low water must stop watering. But that check only lived in the watering state. Two seconds of watering, guarded. Thirty seconds of recheck, not guarded. A 33-second blind spot.\n\nThe first fix made it worse: a relay check on recheck, but the relay is already off during recheck, so always false. The real fix: move the check above the dispatcher, one gate for every active state.\n\nSame lesson: a check written inside one state protects only that state.\n\nIt had bugs, and it did fail once. Can it run longer than a demo? Zhou Mingxi has the data."
+ ],
+ [
+  10,
+  "周明希",
+  "谢谢俊博。这两个 bug 给了我们一个教训：写了保护代码还不够，我们必须测试它是否真正有效。\n\n接下来，我会介绍长时间运行的数据，以及用户访问系统的方式。",
+  "Thank you, Liu Junbo. These two bugs taught us one lesson: writing safety code is not enough. We must test whether it actually works.\n\nNow, I’ll show our long-run data and the ways users can access the system."
+ ],
+ [
+  11,
+  "周明希",
+  "我们的目标是运行 48 小时，测试累计达到了 68 小时。我们每 10 秒保存一条数据，在本地留下了超过两万四千条记录。\n\n没有发生软件崩溃。三次重启都是因为更换充电宝。所以 68 小时是累计时长，不是连续运行。最长的一次连续运行是 53.12 小时。\n\n但是，运行时间长，并不意味着每个传感器都一直正常。请看绿线上的这个点",
+  "Our target was 48 hours. The test reached 68 hours in total. We saved one record every ten seconds, giving us over 24,000 local records.\n\nThere were no software crashes. The three restarts were caused by changing power banks. So 68 hours is cumulative, not continuous. The longest single run was 53.12 hours.\n\nBut running for a long time does not mean every sensor worked correctly. Now look at this point on the green line."
+ ],
+ [
+  12,
+  "周明希",
+  "运行 14.93 小时后，土壤读数不再变化。我们更换了探头，但问题仍然存在。\n\n接着，我们绕过面包板，将探头直接接到 ESP32，读数恢复了正常。根因是面包板供电轨接触不良，不是探头损坏。",
+  "After 14.93 hours, the soil reading stopped changing. We changed the probe, but the problem remained.\n\nThen we connected it directly to the ESP32, without the breadboard. The reading returned to normal. The cause was a bad power rail connection on the breadboard, not a faulty probe."
+ ],
+ [
+  13,
+  "周明希",
+  "最后，用户怎样查看和控制这台机器？一共有三种方式。\n\n第一，我开发了微信小程序。它显示土壤湿度，并通过巴法云 MQTT 发送浇水指令。每次指令启动两秒的浇水。\n\n第二，我加入了本地网页。手机和机器连同一个局域网时，不需要外网，也能查看土壤湿度和光照。\n\n第三，OLED 屏幕不需要网络就能显示数据。所以，即使云服务不可用，用户仍然可以查看机器的状态。\n\n我的部分到这里。接下来，沛涵会介绍 3D 打印件。现场浇水演示放在最后。",
+  "Finally, how can users check and control the machine? There are three ways.\n\nFirst, I built a WeChat mini-program. It shows soil moisture and sends watering commands through Bemfa MQTT. Each command starts a two-second watering cycle.\n\nSecond, I added a local web page. When the phone is on the same local network as the machine, users can check soil moisture and light without internet access.\n\nThird, the OLED screen shows data without a network. So, even when the cloud is unavailable, users can still check the machine.\n\nThat is my part. Next, Peihan will present the 3D-printed parts. The live watering demo comes at the end."
+ ],
+ [
+  14,
+  "鲁沛涵",
+  "谢谢周明希。十个参数化的 3D 打印件，全部由 Python 脚本生成。改尺寸就是改一个参数，重跑脚本。我们从不手改 STL。\n\n这里有个故事。水箱商品页写的上径是 136 毫米，卡尺量出来是 124。136 把提手座也算进去了。照商品页打出来的盖子，会直接掉进水箱。从那以后我们的规矩就是：先量实物，再打印。\n\n打印全部在实验室的拓竹 X2D 上完成，11 个实体件。这里要说明一下：屏幕上的 338 克和 8.6 小时，是首版 9 件的切片估算，不是实物实测。实际每个件都有打印日志，在仓库里，每个件一条记录。",
+  "Thank you, Zhou Mingxi. Ten parametric 3D-printed parts, all generated by Python scripts. Change a size, change one\n\nparameter, rerun the script. We never hand-edit STLs.\n\nAll printing was done on the lab's Bambu X2D, 11 physical parts in total."
+ ],
+ [
+  15,
+  "鲁沛涵",
+  "六十块也能买个定时浇水器。但它浇完，你不知道它为什么浇。它按时钟浇，不按土壤浇，分不清干花盆和泡水的花盆。\n\n我们这台，不该浇的时候会拒绝，68 小时的数据全程能回放，云、小程序、局域网三个入口，坏了花 14 块钱换块板子就能修。\n\n所以重点不是更便宜。是一台你能问它\"为什么\"的机器。为什么浇、为什么没浇，数据拿出来看。这个，多少钱的黑箱都给不了。\n\n我的部分先到这里，演示留在最后。接下来殷天武讲协作。",
+  "You can buy a watering timer for sixty yuan. But it only waters by the clock, not by the soil. It can't tell a dry pot from a waterlogged one.\n\nOurs won't water when it shouldn't. 68 hours of data, replayable from start to end. You can reach it three ways: cloud, mini-program and LAN.\n\nSo it's not about being cheaper. It's about asking \"why.\" Why it watered, why it didn't. Pull up the data. No black box gives you that at any price.\n\nThat's my part for now; the demo comes at the end. Yin Tianwu on collaboration."
+ ],
+ [
+  16,
+  "殷天武",
+  "谢谢鲁沛涵。最后一幕先讲我们怎么协作，演示留在最后。四个人怎么把这件事做成。56 个 PR，零次直推主分支。分支名带作者角色，r2-cloud、r4-report，回看记录，谁做的什么一目了然。组员的 PR 用本人账号提交，负责人只评审和合并。主分支的规则集强制每次合并都要一个 approve，包括负责人自己的 PR。",
+  "Thank you, Lu Peihan. The last act covers how we worked together first; the live demo comes at the very end. How four people built this together. 56 PRs, zero direct pushes to main. Branch names carry the author's role, r2-cloud, r4-report, so anyone can see who owned what. Members submit their own PRs. The lead only reviews and merges. And the branch ruleset enforces an approving review on every merge, including the lead's own."
+ ],
+ [
+  17,
+  "殷天武",
+  "看一次完整的评审。这是我提交实验报告的那个 PR。评审发现四处模板偏差：自评表形态和官方模板对不上、分节横线缺失、封面名单缺失、页脚域丢失。我在同一个分支上全部修完，再次评审通过，然后才合并。\n\n今天各位拿到的报告，就是那次对话改出来的版本。整个过程在 GitHub 上公开可查。",
+  "Here's one review, end to end. This is the PR where I submitted the experiment report. The review found four template violations: the self-assessment form didn't match the official template, section dividers were missing, the cover roster was missing, and the page footer field was lost. I fixed everything on the same branch, a second review passed, and only then did it merge.\n\nThe report you have today is the version that conversation produced. The whole exchange is public on GitHub."
+ ],
+ [
+  18,
+  "殷天武",
+  "最后如实交代 AI 的位置。我们大量使用了 AI。固件草稿、参数化脚本、审计报告初稿、文案，都有 AI 参与。56 个 PR 里 42 个来自负责人的账号。\n\n但每一个标定值、每一个阈值、做什么不做什么、每一次合并，都是人决定的。第二幕那两个 bug 是人跑审计抓出来的，不是 AI。同一套纪律也抓过 AI 的错。\n\n为什么主动讲？因为藏着掖着过不了提问。这门课叫 Project Work，交付物是一个能跑的系统和一个诚实的过程。",
+  "Last, where AI fits, honestly. We used it heavily. Firmware drafts, parametric scripts, audit report drafts, copywriting. 42 of the 56 PRs came from the lead's account.\n\nBut every calibration value, every threshold, every merge: human. The two bugs in act two were caught by human-run audits, not AI. The same discipline caught AI's mistakes too.\n\nWhy say this? Because hiding it doesn't survive questions. This course is Project Work. The deliverable is a working system and an honest process."
+ ],
+ [
+  19,
+  "殷天武",
+  "如果只记一页，记这页。每个数字、什么含义、怎么测的，都在上面。",
+  "If you remember one slide, make it this one. Every number, what it means, and how it was measured."
+ ],
+ [
+  20,
+  "殷天武",
+  "三件我们知道不对的事。光通道夜间失明，修复方案已定。土壤读数随温度漂移，没有补偿，已记录。接线是原型级，面包板的接触可靠性不如 PCB。每一条在报告里都有具名的修复方案。",
+  "Three things we know are wrong. The light channel is blind at night, fix identified. Soil readings drift with temperature, no compensation, documented. The wiring is prototype-grade, breadboard contact is less reliable than PCB. Every one has a named fix in the report."
+ ],
+ [
+  21,
+  "殷天武",
+  "下一步三条。换 BH1750 光照传感器，约 10 块钱，一个下午。加土壤温度补偿，只改固件，数据已经收好了。面包板换焊接轨，再开 OTA，约 20 块钱。优先级按\"在真实家庭里什么会先坏\"排，不按什么好玩排。\n\n讲到这里，是该让机器自己说话的时候了。鲁沛涵，刘俊博，现场演示。",
+  "Three next steps. Swap in a BH1750 light sensor, about ten yuan, one afternoon. Add soil temperature compensation, firmware only, the data is already collected. Replace the breadboard with soldered rails and enable OTA, about twenty yuan. Priorities ordered by what would fail first in a real home, not by what's fun.\n\nAnd now it's time to let the machine speak for itself. Lu Peihan, Liu Junbo, live demo."
+ ],
+ [
+  22,
+  "鲁沛涵（刘俊博上台操作手机，不说词）",
+  "【走位】自动浇水段：鲁沛涵一人在机器旁解说，刘俊博坐座位上不动。手机环节：鲁沛涵说\"Now the manual one\"时，刘俊博举手机上台，点浇水，泵响后把屏幕朝评委停两秒，然后回座。全程刘俊博不开口。\n\n真机器，真植物。这盆土晾了两天，读数应该低于 15%。\n\n（鲁沛涵指 OLED）土壤【念数字】，低于十五，待命。下一次采样切浇水态。（继电器响）继电器吸合，泵 2 秒，约 64 毫升。然后等 30 秒，让水渗进土里。测早了读数会骗人。OLED 爬过十五，回待命。\n\n如果湿度高于 15%，它不浇。它拒绝。这是正确的决定，和它保护植物不被淹死是同一个判断。\n\n自动的演示完了，现在看手动的。（刘俊博举手机上台，屏幕朝评委）\n\n这是小程序，连的是巴法云。flower001 在线，实时数据，和 OLED 上是同一个数、同一个来源。他点浇水。（刘俊博点【浇水】，泵响）\n\n刚才不是土壤触发的，是他在手机上按的。指令经巴法云 MQTT 下发。同一台泵，两条路：土壤说了算的自动，人说了算的手动。",
+  "Now let me show you the machine.\n\nThis pot has been drying for two days. The OLED should read below 15 percent.\n\nBelow 15, it waters automatically. Pump runs two seconds, about 64 milliliters. Then it waits 30 seconds, letting the water soak in. Measure too early and the reading lies. The OLED climbs back past 15, back to monitoring.\n\nIf the soil is above 15, it doesn't water. It refuses. That's the correct decision, the same judgment that keeps a plant from drowning.\n\nThat's the automatic mode. Now the manual one. (LIU comes up, phone in hand, screen to the panel)\n\nThis is the mini-program, on Bemfa. flower001 online, live data, the same number as the OLED from the same source. He taps WATER. (LIU taps; pump fires)\n\nThat wasn't the soil triggering it. He pressed it on the phone. The command went over Bemfa's MQTT. One pump, two roads: the soil decides the automatic, a human decides the manual."
+ ],
+ [
+  23,
+  "鲁沛涵",
+  "各位刚才看到的，就是这台机器日常做的事。浇多少、什么时候浇、什么时候不浇，它自己判断，全程有记录。\n\n它能跑，它坏过，它被证明了。\n\n这盆植物从 11 月 19 日到现在，没有人浇过一次水。全是它自己浇的。\n\n仓库里有全部证据。谢谢各位，欢迎提问。",
+  "[LU] What you just saw is what this machine does every day. How much to water, when to water, when not to. It decides, and it logs everything.\n\n[LIU] It works, it broke, it's proven.\n\nThis plant has not been watered by a human since November 19th. Every drop came from the machine.\n\nThe repo has all the receipts. Thank you. Questions welcome."
+ ]
+]

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-21_next-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">WHAT'S NEXT <tspan fill="#E8835C">·</tspan> THREE KNOWN FIXES</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 21/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 95">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">FUTURE WORK · SCOPED, NOT VAGUE</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">Each limitation has a fix with a part number.</text>
+  </g>
+  <g id="next-1" data-pptx-bounds="60 230 360 360">
+    <rect x="60" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="84" y="266" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">NEXT-1 · HARDWARE</text>
+    <text x="84" y="304" font-family="Segoe UI" font-size="24" font-weight="bold" fill="#FFFFFF">BH1750 light sensor</text>
+    <text x="84" y="340" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Replace the saturating divider<tspan x="84" dy="24">with a digital lux sensor on</tspan><tspan x="84" dy="24">I2C 0x23 — chosen because it</tspan><tspan x="84" dy="24">doesn't clash with the OLED's</tspan><tspan x="84" dy="24">0x3C. Night blind-spot gone</tspan><tspan x="84" dy="24">at the root.</tspan></text>
+    <text x="84" y="556" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">≈ ¥10 · one afternoon</text>
+  </g>
+  <g id="next-2" data-pptx-bounds="460 230 360 360">
+    <rect x="460" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="460" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="484" y="266" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">NEXT-2 · FIRMWARE</text>
+    <text x="484" y="304" font-family="Segoe UI" font-size="24" font-weight="bold" fill="#FFFFFF">Soil temperature</text>
+    <text x="484" y="338" font-family="Segoe UI" font-size="24" font-weight="bold" fill="#FFFFFF">compensation</text>
+    <text x="484" y="374" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Use the DHT11 (then a soil<tspan x="484" dy="24">thermistor) as a second input</tspan><tspan x="484" dy="24">into the moisture curve. We</tspan><tspan x="484" dy="24">already log temperature every</tspan><tspan x="484" dy="24">10 s — the correction table can</tspan><tspan x="484" dy="24">be built from data we have.</tspan></text>
+    <text x="484" y="556" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">firmware-only · data collected</text>
+  </g>
+  <g id="next-3" data-pptx-bounds="860 230 360 360">
+    <rect x="860" y="230" width="360" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="860" y="230" width="360" height="4" fill="#E8835C"/>
+    <text x="884" y="266" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">NEXT-3 · PLATFORM</text>
+    <text x="884" y="304" font-family="Segoe UI" font-size="24" font-weight="bold" fill="#FFFFFF">Soldered rails + OTA</text>
+    <text x="884" y="340" font-family="Segoe UI" font-size="17" fill="#C4D9EC">Move off the breadboard onto<tspan x="884" dy="24">a soldered proto-board (kills</tspan><tspan x="884" dy="24">the GND-rail failure class),</tspan><tspan x="884" dy="24">then enable ESP32 OTA updates</tspan><tspan x="884" dy="24">so fixes stop needing a USB</tspan><tspan x="884" dy="24">cable and a desk.</tspan></text>
+    <text x="884" y="556" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">≈ ¥20 · 15% flash is the limit</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 645 1160 25">
+    <text x="60" y="660" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">PRIORITIES CHOSEN BY "WHAT WOULD FAIL FIRST IN A REAL HOME" — NOT BY WHAT IS FUN TO BUILD</text>
+    <text x="1220" y="660" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">21 / 23</text>
+  </g>
+</svg>

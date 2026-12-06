@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-02a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">团队 <tspan fill="#E8835C">·</tspan> 四个角色，一个仓库</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 02/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 150">
+    <text x="60" y="128" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">谁做了什么</text>
+    <text x="60" y="182" font-family="Segoe UI" font-size="38" font-weight="bold" fill="#FFFFFF">一盆植物，四个主人，<tspan x="60" dy="48" fill="#7FA8CE">一条规矩：未经评审，不许合入。</tspan></text>
+  </g>
+  <g id="card-r1" data-pptx-bounds="60 280 272 330">
+    <rect x="60" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="84" y="322" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0" letter-spacing="2">R1 · 系统负责人</text>
+    <text x="84" y="366" font-family="Segoe UI" font-size="28" font-weight="bold" fill="#FFFFFF">刘俊博</text>
+    <text x="84" y="404" font-family="Segoe UI" font-size="17" fill="#C4D9EC">固件与状态机<tspan x="84" dy="26">传感器标定</tspan><tspan x="84" dy="26">3D 打印结构件</tspan><tspan x="84" dy="26">接线与集成</tspan></text>
+    <text x="84" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">42 个 PR</text>
+  </g>
+  <g id="card-r2" data-pptx-bounds="356 280 272 330">
+    <rect x="356" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="356" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="380" y="322" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0" letter-spacing="2">R2 · 上云与数据</text>
+    <text x="380" y="366" font-family="Segoe UI" font-size="28" font-weight="bold" fill="#FFFFFF">周明希</text>
+    <text x="380" y="404" font-family="Segoe UI" font-size="17" fill="#C4D9EC">MQTT 上下行<tspan x="380" dy="26">微信小程序</tspan><tspan x="380" dy="26">局域网兜底页</tspan><tspan x="380" dy="26">68h 数据日志</tspan></text>
+    <text x="380" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">5 个 PR · D+2 → D+5</text>
+  </g>
+  <g id="card-r3" data-pptx-bounds="652 280 272 330">
+    <rect x="652" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="652" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="676" y="322" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0" letter-spacing="2">R3 · 结构与打印</text>
+    <text x="676" y="366" font-family="Segoe UI" font-size="28" font-weight="bold" fill="#FFFFFF">鲁沛涵</text>
+    <text x="676" y="404" font-family="Segoe UI" font-size="17" fill="#C4D9EC">打印日志管理<tspan x="676" dy="26">切片克重与时长</tspan><tspan x="676" dy="26">打印件-实拍对照</tspan><tspan x="676" dy="26">现场演示操作</tspan></text>
+    <text x="676" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">1 个 PR · 每件有记录</text>
+  </g>
+  <g id="card-r4" data-pptx-bounds="948 280 272 330">
+    <rect x="948" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="948" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="972" y="322" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0" letter-spacing="2">R4 · 文档与影像</text>
+    <text x="972" y="366" font-family="Segoe UI" font-size="28" font-weight="bold" fill="#FFFFFF">殷天武</text>
+    <text x="972" y="404" font-family="Segoe UI" font-size="17" fill="#C4D9EC">实验报告<tspan x="972" dy="26">素材索引</tspan><tspan x="972" dy="26">打印件与实测摄影</tspan><tspan x="972" dy="26">演示视频</tspan></text>
+    <text x="972" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">8 个 PR · 3 轮评审</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 636 1160 32">
+    <text x="60" y="662" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">工作方式：</tspan>每处改动——代码、文档、照片——都经 PR 进 main。56 个 PR，零直推。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 685 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">02 / 23</text>
+  </g>
+</svg>

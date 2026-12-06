@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-02_team-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">THE TEAM <tspan fill="#E8835C">·</tspan> FOUR ROLES, ONE REPO</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 02/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 150">
+    <text x="60" y="128" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">WHO DID WHAT</text>
+    <text x="60" y="182" font-family="Segoe UI" font-size="40" font-weight="bold" fill="#FFFFFF">One plant, four owners,</text>
+    <text x="60" y="230" font-family="Segoe UI" font-size="40" font-weight="bold" fill="#7FA8CE">and a rule: nothing merges without review.</text>
+  </g>
+  <g id="card-r1" data-pptx-bounds="60 280 272 330">
+    <rect x="60" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="84" y="322" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0" letter-spacing="2">R1 · SYSTEM LEAD</text>
+    <text x="84" y="366" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">Liu Junbo</text>
+    <text x="84" y="404" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Firmware &amp; state machine<tspan x="84" dy="24">Sensor calibration</tspan><tspan x="84" dy="24">3D-printed chassis</tspan><tspan x="84" dy="24">Wiring &amp; integration</tspan></text>
+    <text x="84" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">42 PRs</text>
+  </g>
+  <g id="card-r2" data-pptx-bounds="356 280 272 330">
+    <rect x="356" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="356" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="380" y="322" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0" letter-spacing="2">R2 · CLOUD &amp; DATA</text>
+    <text x="380" y="366" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">Zhou Mingxi</text>
+    <text x="380" y="404" font-family="Segoe UI" font-size="18" fill="#C4D9EC">MQTT uplink &amp; downlink<tspan x="380" dy="24">WeChat mini-program</tspan><tspan x="380" dy="24">LAN fallback page</tspan><tspan x="380" dy="24">Cloud &amp; 48 h data log</tspan></text>
+    <text x="380" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">5 PRs · D+2 → D+5</text>
+  </g>
+  <g id="card-r3" data-pptx-bounds="652 280 272 330">
+    <rect x="652" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="652" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="676" y="322" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0" letter-spacing="2">R3 · STRUCTURE</text>
+    <text x="676" y="366" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">Lu Peihan</text>
+    <text x="676" y="404" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Print log keeper<tspan x="676" dy="24">Slice weights &amp; times</tspan><tspan x="676" dy="24">Part-to-photo ID</tspan><tspan x="676" dy="24">Live demo operator</tspan></text>
+    <text x="676" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">Print log PR · every part</text>
+  </g>
+  <g id="card-r4" data-pptx-bounds="948 280 272 330">
+    <rect x="948" y="280" width="272" height="330" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="948" y="280" width="272" height="4" fill="#E8835C"/>
+    <text x="972" y="322" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0" letter-spacing="2">R4 · DOCS &amp; MEDIA</text>
+    <text x="972" y="366" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">Yin Tianwu</text>
+    <text x="972" y="404" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Experiment report<tspan x="972" dy="24">Material index</tspan><tspan x="972" dy="24">Part &amp; field photography</tspan><tspan x="972" dy="24">Demo videos</tspan></text>
+    <text x="972" y="560" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">8 PRs · 3 review rounds</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 640 1160 30">
+    <text x="60" y="662" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">How we worked:</tspan> every change — code, docs, photos — entered main through a pull request. 56 PRs, zero direct pushes.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 685 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">02 / 23</text>
+  </g>
+</svg>

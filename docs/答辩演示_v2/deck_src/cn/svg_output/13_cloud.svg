@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-12b" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 手机控制 + 网页兜底</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 13/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 124">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">巴法云 MQTT · 三种入口，一个都不锁死</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">小程序远程浇水，局域网兜底——<tspan x="60" dy="40" fill="#7FA8CE">WiFi 挂了，机器也不失明。</tspan></text>
+  </g>
+  <g id="shot-mini" data-pptx-bounds="60 226 380 434">
+    <rect x="60" y="226" width="380" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="226" width="380" height="4" fill="#E8835C"/>
+    <image href="../images/mini_program.png" x="161" y="238" width="178" height="362" preserveAspectRatio="xMidYMid meet"/>
+    <text x="84" y="618" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#FFD9A0" letter-spacing="2">微信小程序（巴法云 MQTT）</text>
+    <text x="84" y="634" font-family="Segoe UI" font-size="13" fill="#C4D9EC">flower001 实时湿度 · 状态可见<tspan x="84" dy="18" font-size="13">点【浇水】→ MQTT 下发 → 手动浇 2 秒 ≈64ml</tspan><tspan x="84" dy="18" font-size="13">任意外网可用，随开随看</tspan></text>
+    </g>
+  <g id="shot-lan" data-pptx-bounds="460 226 380 420">
+    <rect x="460" y="226" width="380" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="460" y="226" width="380" height="4" fill="#FFD9A0"/>
+    <image href="../images/lan_web_top.png" x="470" y="258" width="360" height="107" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="470" y="258" width="360" height="107" fill="none" stroke="#FFD9A0" stroke-width="1.5"/>
+    <text x="484" y="492" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#FFD9A0" letter-spacing="2">局域网兜底页（ESP32 自带）</text>
+    <text x="484" y="522" font-family="Segoe UI" font-size="15" fill="#C4D9EC">土壤湿度 · 光照 raw 直读<tspan x="484" dy="24">手机连同一局域网（CPE）即访问</tspan><tspan x="484" dy="24">无云、无外网、无依赖</tspan></text>
+    <text x="484" y="628" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">截图 · 11-19 · 联调时手机热点分配的地址</text>
+  </g>
+  <g id="verdict" data-pptx-bounds="870 226 350 434">
+    <rect x="870" y="226" width="350" height="420" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="870" y="226" width="350" height="4" fill="#7AD6A8"/>
+    <text x="894" y="262" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#7AD6A8" letter-spacing="3">为什么留兜底页</text>
+    <text x="894" y="300" font-family="Segoe UI" font-size="16" fill="#C4D9EC">云平台会宕、路由器会重启——<tspan x="894" dy="24">把“能不能看到数据”押在</tspan><tspan x="894" dy="24">任何一家的云上，都是把</tspan><tspan x="894" dy="24">机器的眼睛交给别人。</tspan></text>
+    <line x1="894" y1="442" x2="1196" y2="442" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="894" y="484" font-family="Segoe UI" font-size="16" font-weight="bold" fill="#FFD9A0" letter-spacing="2">三入口一览</text>
+    <text x="894" y="642" font-family="Segoe UI" font-size="15" fill="#C4D9EC">① 小程序<tspan dx="14">② 局域网页</tspan><tspan dx="14">③ 机上 OLED</tspan></text>
+    <image href="../images/bemfa_console.png" x="894" y="400" width="302" height="169" preserveAspectRatio="xMidYMid meet"/><rect x="894" y="400" width="302" height="169" fill="none" stroke="#9CC4E8" stroke-width="1.5"/><text x="894" y="588" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">巴法云控制台 · 双主题设备<tspan x="894" dy="20">上行 cYQ9… · 下行 4QT4…</tspan></text></g>
+  <g id="footer" data-pptx-bounds="60 660 1160 25">
+    <text x="60" y="678" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">控制链路：小程序 → 巴法云 MQTT（双主题上下行）→ ESP32，全程 2 秒；兜底链路：同一局域网 → ESP32 自带 HTTP（带访问令牌）</text>
+    <text x="1220" y="678" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">13 / 23</text>
+  </g>
+</svg>

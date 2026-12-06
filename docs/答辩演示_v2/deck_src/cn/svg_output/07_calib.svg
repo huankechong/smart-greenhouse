@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-07a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第一幕 <tspan fill="#E8835C">·</tspan> 决定一切的那条线</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 07/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">标定 · 干土 1855 / 湿土 857</text>
+    <text x="60" y="170" font-family="Segoe UI" font-size="31" font-weight="bold" fill="#FFFFFF">两个错的数字，让一盆真干土读出了 40%——<tspan x="60" dy="40">系统永远不会浇水。</tspan></text>
+  </g>
+  <g id="era-first" data-pptx-bounds="60 240 1160 180">
+    <text x="60" y="262" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE" letter-spacing="2">11-08 · 第一次</text>
+    <rect x="60" y="276" width="1160" height="140" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="276" width="4" height="140" fill="#E88A7A"/>
+    <text x="92" y="318" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#E88A7A">2372 <tspan fill="#7FA8CE" font-size="20">/ 1050</tspan></text>
+    <text x="400" y="312" font-family="Segoe UI" font-size="20" fill="#C4D9EC">"干" = 探头<tspan font-weight="bold" fill="#FFFFFF">悬在空气里</tspan> · "湿" = 探头<tspan font-weight="bold" fill="#FFFFFF">用湿巾裹着</tspan></text>
+    <text x="400" y="346" font-family="Segoe UI" font-size="20" fill="#C4D9EC">真干土读 <tspan font-weight="bold" fill="#FFFFFF">40%</tspan>，高于阈值。<tspan font-weight="bold" fill="#E88A7A">永远不会浇水——静默地失效。</tspan></text>
+  </g>
+  <g id="era-fixed" data-pptx-bounds="60 430 1160 160">
+    <text x="60" y="452" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE" letter-spacing="2">11-19 · 修正</text>
+    <rect x="60" y="466" width="1160" height="120" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="466" width="4" height="120" fill="#7AD6A8"/>
+    <text x="92" y="508" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#7AD6A8">1855 <tspan fill="#7FA8CE" font-size="20">/ 857</tspan></text>
+    <text x="400" y="500" font-family="Segoe UI" font-size="20" fill="#C4D9EC">"干" = 插进<tspan font-weight="bold" fill="#FFFFFF">真正烘干的土</tspan> · "湿" = 探头<tspan font-weight="bold" fill="#FFFFFF">完全浸没</tspan></text>
+    <text x="400" y="534" font-family="Segoe UI" font-size="20" fill="#C4D9EC">端点终于对上了传感器真实生活的物理世界。</text>
+  </g>
+  <g id="lesson" data-pptx-bounds="60 612 1160 62">
+    <rect x="60" y="612" width="1160" height="60" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="612" width="4" height="60" fill="#E8835C"/>
+    <text x="92" y="648" font-family="Segoe UI" font-size="20" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">学到的：</tspan>一个读到 40% 的静默失效，和一个健康系统看起来一模一样。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 685 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">07 / 23</text>
+  </g>
+</svg>

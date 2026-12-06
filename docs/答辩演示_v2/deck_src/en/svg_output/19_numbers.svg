@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-19_numbers-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> EVERY NUMBER, ONE PAGE</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 19/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 95">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">FACT SHEET · AUDITED</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">If you remember one slide, make it this one.</text>
+  </g>
+  <g id="numbers-table" data-pptx-bounds="60 210 1160 410">
+    <text x="60" y="226" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">NUMBER</text>
+    <text x="330" y="226" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">MEANING</text>
+    <text x="800" y="226" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#7FA8CE" letter-spacing="2">HOW OBTAINED</text>
+    <line x1="60" y1="238" x2="1220" y2="238" stroke="#A0C8EB" stroke-width="2" opacity="0.5"/>
+    <text x="60" y="270" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">1855 / 857</text><text x="330" y="270" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Soil calibration, dry / wet (raw ADC)</text><text x="800" y="270" font-family="Segoe UI" font-size="18" fill="#7FA8CE">Real dry-pot median · full submersion (11-19)</text>
+    <line x1="60" y1="286" x2="1220" y2="286" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="332" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">15% / 2s / 30s / 6 / 10m</text><text x="330" y="332" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Threshold · round · soak · max rounds · cooldown</text><text x="800" y="332" font-family="Segoe UI" font-size="18" fill="#7FA8CE">Firmware constants — each measured, then frozen</text>
+    <line x1="60" y1="348" x2="1220" y2="348" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="394" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">32.1 ml/s</text><text x="330" y="394" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Pump flow → 64 ml per 2 s round</text><text x="800" y="394" font-family="Segoe UI" font-size="18" fill="#7FA8CE">Cylinder, 250 ml / 7.80 s ×3, &lt;0.5% spread</text>
+    <line x1="60" y1="410" x2="1220" y2="410" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="456" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">68 h</text><text x="330" y="456" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Cumulative run, 11-19 21:57 → 11-22 18:00</text><text x="800" y="456" font-family="Segoe UI" font-size="18" fill="#7FA8CE">CSV span · 3 reboots · longest 53.12 h</text>
+    <line x1="60" y1="472" x2="1220" y2="472" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="518" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">14.93 h</text><text x="330" y="518" font-family="Segoe UI" font-size="19" fill="#C4D9EC">Soil channel valid window (5,376 samples)</text><text x="800" y="518" font-family="Segoe UI" font-size="18" fill="#7FA8CE">Locked from 11-20 12:00 — breadboard GND rail</text>
+    <line x1="60" y1="534" x2="1220" y2="534" stroke="#A0C8EB" stroke-width="0.5" opacity="0.25"/>
+    <text x="60" y="580" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#FFFFFF">56 PRs / 4 users</text><text x="330" y="580" font-family="Segoe UI" font-size="19" fill="#C4D9EC">GitHub collaboration record</text><text x="800" y="580" font-family="Segoe UI" font-size="18" fill="#7FA8CE">R1 42 · R4 8 · R2 5 · R3 1 · all PR + review</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 645 1160 25">
+    <text x="60" y="662" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">ALSO: 24,533 records · ≈¥45 self-bought · night light saturates (documented) · 口径统一表 2026-11-23</text>
+    <text x="1220" y="662" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">19 / 23</text>
+  </g>
+</svg>

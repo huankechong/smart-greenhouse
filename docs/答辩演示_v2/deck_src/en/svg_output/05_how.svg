@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="backggo" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-05_how-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 1 <tspan fill="#E8835C">·</tspan> HOW IT DECIDES</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 05/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">THE BRAIN: FIVE STATES</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">Every control path is separated —</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">so every path can be tested alone.</text>
+  </g>
+  <g id="state-monitor" data-pptx-bounds="60 270 212 170">
+    <rect x="60" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="80" y="302" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">S0</text>
+    <text x="80" y="332" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF">MONITOR</text>
+    <text x="80" y="362" font-family="Segoe UI" font-size="14" fill="#C4D9EC">Read sensors every 1 s.<tspan x="80" dy="22">OLED + MQTT report.</tspan><tspan x="80" dy="22">Nothing moves.</tspan></text>
+  </g>
+  <g id="edge-1" data-pptx-bounds="272 288 28 22">
+    <line x1="272" y1="318" x2="298" y2="318" stroke="#FFD9A0" stroke-width="1"/>
+    <text x="285" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#FFD9A0">&lt;15</text>
+  </g>
+  <g id="state-watering" data-pptx-bounds="300 270 212 170">
+    <rect x="300" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="300" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="320" y="302" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">S1</text>
+    <text x="320" y="332" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF">WATERING</text>
+    <text x="320" y="362" font-family="Segoe UI" font-size="14" fill="#C4D9EC">Soil &lt; 15% → relay on,<tspan x="320" dy="22">pump 2 s ≈ 64 ml.</tspan><tspan x="320" dy="22">Float switch can abort.</tspan></text>
+  </g>
+  <g id="edge-2" data-pptx-bounds="512 288 28 22">
+    <line x1="512" y1="318" x2="538" y2="318" stroke="#FFD9A0" stroke-width="1"/>
+    <text x="525" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#FFD9A0">go</text>
+  </g>
+  <g id="state-recheck" data-pptx-bounds="540 270 212 170">
+    <rect x="540" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="540" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="560" y="302" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">S2</text>
+    <text x="560" y="332" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF">RECHECK</text>
+    <text x="560" y="362" font-family="Segoe UI" font-size="14" fill="#C4D9EC">Wait 30s to soak in.<tspan x="560" dy="22">Still dry → next go</tspan><tspan x="560" dy="22">(max 6).</tspan></text>
+  </g>
+  <g id="edge-3" data-pptx-bounds="752 288 28 22">
+    <line x1="752" y1="318" x2="778" y2="318" stroke="#FFD9A0" stroke-width="1"/>
+    <text x="765" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#FFD9A0">30s</text>
+  </g>
+  <g id="state-manual" data-pptx-bounds="780 270 212 170">
+    <rect x="780" y="270" width="212" height="170" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="780" y="270" width="212" height="4" fill="#E8835C"/>
+    <text x="800" y="302" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">S3</text>
+    <text x="800" y="332" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF">MANUAL</text>
+    <text x="800" y="362" font-family="Segoe UI" font-size="14" fill="#C4D9EC">Mini-program button →<tspan x="800" dy="22">2 s via MQTT.</tspan><tspan x="800" dy="22">Auto-returns to off.</tspan></text>
+  </g>
+  <g id="edge-4" data-pptx-bounds="992 288 28 22">
+    <line x1="992" y1="318" x2="1018" y2="318" stroke="#FFD9A0" stroke-width="1"/>
+    <text x="1005" y="300" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#FFD9A0">×6</text>
+  </g>
+  <g id="state-cooldown" data-pptx-bounds="1020 270 200 170">
+    <rect x="1020" y="270" width="200" height="170" fill="#E8835C" fill-opacity="0.08" stroke="#E8835C" stroke-width="1"/>
+    <rect x="1020" y="270" width="200" height="4" fill="#E8835C"/>
+    <text x="1040" y="302" font-family="Consolas, monospace" font-size="13" fill="#E88A7A">S4</text>
+    <text x="1040" y="332" font-family="Segoe UI" font-size="22" font-weight="bold" fill="#FFFFFF">COOLDOWN</text>
+    <text x="1040" y="362" font-family="Segoe UI" font-size="14" fill="#C4D9EC">6 gos no recovery →<tspan x="1040" dy="22">stop 10 min.</tspan><tspan x="1040" dy="22">Sensor suspected.</tspan></text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 510 1160 110">
+    <rect x="60" y="510" width="1160" height="110" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="510" width="4" height="110" fill="#E8835C"/>
+    <text x="92" y="556" font-family="Segoe UI" font-size="21" fill="#FFFFFF">Why five states? Because <tspan font-weight="bold" fill="#E8835C">"water again" and "stop for safety" must never share one branch</tspan> —</text>
+    <text x="92" y="588" font-family="Segoe UI" font-size="21" fill="#FFFFFF">if they do, a bug in one hides inside the other. Act 2 is the story of exactly that.</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">PARAMETERS: 15% / 2 s / 30s / 6 ROUNDS / 10 MIN — ALL MEASURED, NONE GUESSED</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">05 / 23</text>
+  </g>
+</svg>

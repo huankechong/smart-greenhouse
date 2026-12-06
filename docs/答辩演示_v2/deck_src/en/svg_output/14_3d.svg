@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-13_3d-0210" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">ACT 3 <tspan fill="#E8835C">·</tspan> THE 3D-PRINTED BODY</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 14/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 600 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">MEASURED, NOT ASSUMED</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">Ten parametric parts —</text>
+    <text x="60" y="210" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#7FA8CE">on a product page.</text>
+  </g>
+  <g id="photo-top" data-pptx-bounds="668 115 552 335">
+    <image href="../images/top.jpg" x="680" y="120" width="540" height="304" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="680" y="120" width="540" height="304" fill="none" stroke="#9CC4E8" stroke-width="1"/>
+    <text x="680" y="442" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE" letter-spacing="1">TOP VIEW · CHASSIS + TANK IN ASSEMBLY</text>
+  </g>
+  <g id="fact-136" data-pptx-bounds="60 250 590 126">
+    <rect x="60" y="250" width="4" height="96" fill="#E8835C"/>
+    <text x="84" y="288" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">136 → 124 <tspan fill="#FFD9A0" font-size="20">mm</tspan></text>
+    <text x="84" y="316" font-family="Segoe UI" font-size="18" fill="#C4D9EC">The tank's listing said <tspan font-weight="bold" fill="#FFFFFF">φ136</tspan> top diameter. Calipers said</text>
+    <text x="84" y="340" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">φ124</tspan> — 136 included the handle flange. A lid printed from</text>
+    <text x="84" y="364" font-family="Segoe UI" font-size="18" fill="#C4D9EC">the listing would have fallen straight through.</text>
+  </g>
+  <g id="fact-100" data-pptx-bounds="60 384 590 115">
+    <rect x="60" y="384" width="4" height="96" fill="#E8835C"/>
+    <text x="84" y="422" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">100 <tspan fill="#FFD9A0" font-size="20">%</tspan></text>
+    <text x="84" y="450" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Of the 10 production parts generated from <tspan font-weight="bold" fill="#FFFFFF">Python parametric</tspan></text>
+    <text x="84" y="474" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">scripts</tspan> — never hand-edited STL. A dimension change is a</text>
+    <text x="84" y="498" font-family="Segoe UI" font-size="18" fill="#C4D9EC">parameter change, and every part regenerates with checks.</text>
+  </g>
+  <g id="fact-10" data-pptx-bounds="60 518 590 72">
+    <rect x="60" y="518" width="4" height="72" fill="#E8835C"/>
+    <text x="84" y="552" font-family="Consolas, monospace" font-size="34" font-weight="bold" fill="#FFFFFF">10 / 10 <tspan fill="#FFD9A0" font-size="20">printed</tspan></text>
+    <text x="84" y="580" font-family="Segoe UI" font-size="18" fill="#C4D9EC">All production parts printed on the lab X2D (06c ×2 → 11 pieces).</text>
+  </g>
+  <g id="cells" data-pptx-bounds="660 470 570 150">
+    <text x="680" y="500" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">338 <tspan fill="#FFD9A0" font-size="17">g</tspan></text>
+    <text x="680" y="524" font-family="Segoe UI" font-size="12" fill="#7FA8CE" letter-spacing="1">FIRST-BATCH 9-PART SLICE TOTAL — BASELINE</text>
+    <text x="960" y="500" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">8.6 <tspan fill="#FFD9A0" font-size="17">h</tspan></text>
+    <text x="960" y="524" font-family="Segoe UI" font-size="12" fill="#7FA8CE" letter-spacing="1">FIRST-BATCH SLICE TOTAL (TABLE §3)</text>
+    <text x="680" y="576" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">±0.2 <tspan fill="#FFD9A0" font-size="17">mm</tspan></text>
+    <text x="680" y="600" font-family="Segoe UI" font-size="12" fill="#7FA8CE" letter-spacing="1">SLOT-FIT TOLERANCE HELD ACROSS ALL FITS</text>
+    <text x="960" y="576" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#FFFFFF">first <tspan fill="#FFD9A0" font-size="17">try</tspan></text>
+    <text x="960" y="600" font-family="Segoe UI" font-size="12" fill="#7FA8CE" letter-spacing="1">CHASSIS JOINTS FITTED FIRST ASSEMBLY</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="13" fill="#7FA8CE" letter-spacing="1">FULL PRINT LOG WITH PER-PART TIMES/WEIGHTS: DOCS/打印日志 · PHOTO SET: PR #39</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">14 / 23</text>
+  </g>
+</svg>

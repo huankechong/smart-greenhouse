@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="toc">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+    <path id="deco-03_agenda-0206" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">AGENDA <tspan fill="#E8835C">·</tspan> 20 MINUTES, THREE ACTS</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 03/22</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 110">
+    <text x="60" y="128" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">THE PLAN</text>
+    <text x="60" y="190" font-family="Segoe UI" font-size="46" font-weight="bold" fill="#FFFFFF">It works. It broke. <tspan fill="#FFD9A0">It's proven.</tspan></text>
+  </g>
+  <g id="act-1" data-pptx-bounds="60 260 400 340">
+    <rect x="60" y="260" width="4" height="330" fill="#E8835C"/>
+    <text x="96" y="292" font-family="Consolas, monospace" font-size="18" fill="#7FA8CE" letter-spacing="3">ACT 1 · 0:45 — 3:30</text>
+    <text x="96" y="342" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">It works</text>
+    <text x="96" y="384" font-family="Segoe UI" font-size="18" fill="#C4D9EC">What we built: the closed loop, the hardware,<tspan x="96" dy="28">the 3D-printed body — and the calibration</tspan><tspan x="96" dy="28">line that decides everything.</tspan></text>
+    <text x="96" y="500" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">≈ 3 min</text>
+  </g>
+  <g id="act-2" data-pptx-bounds="470 260 405 340">
+    <rect x="470" y="260" width="4" height="330" fill="#E8835C"/>
+    <text x="506" y="292" font-family="Consolas, monospace" font-size="18" fill="#7FA8CE" letter-spacing="3">ACT 2 · 3:30 — 5:30</text>
+    <text x="506" y="342" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">It broke</text>
+    <text x="506" y="384" font-family="Segoe UI" font-size="18" fill="#C4D9EC">Two real bugs found by audit before they<tspan x="506" dy="28">cost us a tank of water — and one rule</tspan><tspan x="506" dy="28">about safety code they taught us.</tspan><tspan x="506" dy="28">Then: live demo, on this plant.</tspan></text>
+    <text x="506" y="524" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">≈ 2 min</text>
+  </g>
+  <g id="act-3" data-pptx-bounds="880 260 396 340">
+    <rect x="880" y="260" width="4" height="330" fill="#FFD9A0"/>
+    <text x="916" y="292" font-family="Consolas, monospace" font-size="18" fill="#7FA8CE" letter-spacing="3">ACT 3 · 5:30 — 12:30</text>
+    <text x="916" y="342" font-family="Segoe UI" font-size="36" font-weight="bold" fill="#FFFFFF">It's proven</text>
+    <text x="916" y="384" font-family="Segoe UI" font-size="18" fill="#C4D9EC">68 hours of data, the GitHub story, where<tspan x="916" dy="28">AI fits — and the live demo to close:</tspan><tspan x="916" dy="28">watering a real plant.</tspan></text>
+    <text x="916" y="500" font-family="Consolas, monospace" font-size="17" fill="#FFD9A0">≈ 7 min · live demo at the end</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 685 220 25">
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">03 / 23</text>
+  </g>
+</svg>

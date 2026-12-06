@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-20a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 它还不能做什么</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 20/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">局限 · 直说</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">三件我们知道不对的事——以及对策。</text>
+  </g>
+  <g id="limit-1" data-pptx-bounds="60 252 1160 104">
+    <rect x="60" y="252" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="284" font-family="Consolas, monospace" font-size="17" fill="#E8835C">限 1</text>
+    <text x="140" y="284" font-family="Segoe UI" font-size="21" font-weight="bold" fill="#FFFFFF">夜间光通道失明</text>
+    <text x="140" y="314" font-family="Segoe UI" font-size="17" fill="#C4D9EC">光敏分压暗态饱和：<tspan font-weight="bold" fill="#FFFFFF">75.7% 采样 ≥4000</tspan>（71.4% 顶满 4095）。白天有效，</text>
+    <text x="140" y="342" font-family="Segoe UI" font-size="17" fill="#C4D9EC">夜里分不清"全黑"和"微光"。修复已定：改上拉阻值，或换 BH1750。</text>
+  </g>
+  <g id="limit-2" data-pptx-bounds="60 380 1160 104">
+    <rect x="60" y="380" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="412" font-family="Consolas, monospace" font-size="17" fill="#E8835C">限 2</text>
+    <text x="140" y="412" font-family="Segoe UI" font-size="21" font-weight="bold" fill="#FFFFFF">土壤读数随温度漂移</text>
+    <text x="140" y="442" font-family="Segoe UI" font-size="17" fill="#C4D9EC">电容式土壤传感器随温度漂移；我们的<tspan font-weight="bold" fill="#FFFFFF">没有温度补偿</tspan>——DHT11 测的</text>
+    <text x="140" y="470" font-family="Segoe UI" font-size="17" fill="#C4D9EC">还是空气不是土。热天下午漂 5% 是合理推测。我们如实记录，不平均掉。</text>
+  </g>
+  <g id="limit-3" data-pptx-bounds="60 508 1160 104">
+    <rect x="60" y="508" width="4" height="104" fill="#E8835C"/>
+    <text x="88" y="540" font-family="Consolas, monospace" font-size="17" fill="#E8835C">限 3</text>
+    <text x="140" y="540" font-family="Segoe UI" font-size="21" font-weight="bold" fill="#FFFFFF">原型接线，不是产品接线</text>
+    <text x="140" y="570" font-family="Segoe UI" font-size="17" fill="#C4D9EC">面包板是原型平台，接触可靠性天生弱于 PCB——换 PCB 或</text>
+    <text x="140" y="598" font-family="Segoe UI" font-size="17" fill="#C4D9EC">焊接轨整类消灭这种失效。另外：没有 OTA，修 bug 还得插 USB 线。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="60 650 1160 25">
+    <text x="60" y="668" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">以上每条局限在报告"改进方向"里都有具名的修复方案——没有一条是未知的</text>
+    <text x="1220" y="668" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">20 / 23</text>
+  </g>
+</svg>

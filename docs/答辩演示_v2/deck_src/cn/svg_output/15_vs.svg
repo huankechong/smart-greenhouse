@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-14a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第一幕收尾 <tspan fill="#E8835C">·</tspan> 为什么要自己造</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 15/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">诚实的对比</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="32" font-weight="bold" fill="#FFFFFF">六十块的定时浇水器也能浇水。<tspan x="60" dy="40" fill="#7FA8CE">但这几件事它做不到。</tspan></text>
+  </g>
+  <g id="col-them" data-pptx-bounds="60 250 560 360">
+    <rect x="60" y="250" width="560" height="360" fill="#FFD9A0" fill-opacity="0.04" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="250" width="560" height="4" fill="#7FA8CE"/>
+    <text x="92" y="290" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#7FA8CE" letter-spacing="3">市售定时浇水器</text>
+    <text x="92" y="330" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7FA8CE">✓</tspan>  按<tspan font-weight="bold" fill="#FFFFFF">时钟</tspan>浇——雨也浇、泡烂也浇</text>
+    <text x="92" y="366" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  没有土壤反馈：分不清干湿</text>
+    <text x="92" y="402" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  浇多渗进托盘，靠闻味道才知道</text>
+    <text x="92" y="438" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  没日志没历史，死了无法复盘</text>
+    <text x="92" y="474" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#E88A7A">✗</tspan>  密封盒子：坏了就扔</text>
+    <text x="92" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">≈ ¥40–80 · 定时款</text>
+  </g>
+  <g id="col-us" data-pptx-bounds="660 250 560 360">
+    <rect x="660" y="250" width="560" height="360" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="660" y="250" width="560" height="4" fill="#E8835C"/>
+    <text x="692" y="290" font-family="Segoe UI" font-size="17" font-weight="bold" fill="#E8835C" letter-spacing="3">我们的</text>
+    <text x="692" y="330" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  按<tspan font-weight="bold" fill="#FFFFFF">实测湿度</tspan>浇——不该浇时会拒绝</text>
+    <text x="692" y="366" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  六条守护各有失效模式——<tspan font-weight="bold" fill="#FFFFFF">两条提前抓到</tspan></text>
+    <text x="692" y="402" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  68 小时本地数据——全程可回放</text>
+    <text x="692" y="438" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  云 + 小程序 + 局域网——三种入口</text>
+    <text x="692" y="474" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan fill="#7AD6A8">✓</tspan>  完全可修：参数化零件、公开仓库、¥14 板</text>
+    <text x="692" y="560" font-family="Consolas, monospace" font-size="15" fill="#7FA8CE">自购 ≈¥45 · 仓库公开</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 626 1160 56">
+    <rect x="60" y="626" width="1160" height="56" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="626" width="4" height="56" fill="#E8835C"/>
+    <text x="92" y="646" font-family="Segoe UI" font-size="18" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">重点从来不是"更便宜"。</tspan>而是一台你可以审问的机器——为什么浇、</text>
+    <text x="92" y="672" font-family="Segoe UI" font-size="18" fill="#FFFFFF">为什么没浇、数据拿出来看——任何价格的黑箱都比不了。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 700 220 20">
+    <text x="1220" y="713" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#7FA8CE">15 / 23</text>
+  </g>
+</svg>

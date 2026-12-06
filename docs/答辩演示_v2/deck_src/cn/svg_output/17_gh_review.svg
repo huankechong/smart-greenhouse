@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-17a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> 一次评审的全过程</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 17/23 · PR #24</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 1160 120">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">PULL REQUEST #24 · 11-12 至 11-13 · R4 的报告</text>
+    <text x="60" y="172" font-family="Segoe UI" font-size="30" font-weight="bold" fill="#FFFFFF">评审发现了四处模板偏差。<tspan x="60" dy="38" fill="#7FA8CE">今天交的报告就是改完的那版。</tspan></text>
+  </g>
+  <g id="review-box" data-pptx-bounds="60 240 1160 390">
+    <rect x="60" y="240" width="1160" height="390" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <text x="92" y="278" font-family="Consolas, monospace" font-size="16" fill="#FFD9A0">docs: [R4] 实验报告按 BiUH 官方模板重排 — r4-report-v3 → main</text>
+    <text x="1190" y="278" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">5 commits · 评审通过后合入</text>
+    <line x1="60" y1="294" x2="1220" y2="294" stroke="#A0C8EB" stroke-width="0.5" opacity="0.3"/>
+    <text x="92" y="330" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">评审</text>
+    <text x="230" y="330" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#E88A7A">❌ Evaluation 形态不符——必须改。</tspan>模板要求每名学生一张独立自评表。</text>
+    <line x1="60" y1="348" x2="1220" y2="348" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="382" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">评审</text>
+    <text x="230" y="382" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFD9A0">⚠ 分节横线缺失 · 封面名单缺失 · 页脚域丢失。</tspan></text>
+    <line x1="60" y1="400" x2="1220" y2="400" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="434" font-family="Consolas, monospace" font-size="14" fill="#FFD9A0">R4</text>
+    <text x="230" y="434" font-family="Segoe UI" font-size="18" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">在同一分支全部修完</tspan>——再次评审通过，然后合并。</text>
+    <line x1="60" y1="452" x2="1220" y2="452" stroke="#A0C8EB" stroke-width="0.5" opacity="0.2"/>
+    <text x="92" y="486" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">后续</text>
+    <text x="230" y="486" font-family="Segoe UI" font-size="18" fill="#C4D9EC">最终打磨（名单、合影、24,533 条口径）落在后续 PR #55 / #56。</text>
+  </g>
+  <g id="takeaway" data-pptx-bounds="60 648 930 54">
+    <rect x="60" y="648" width="930" height="54" fill="#FFD9A0" fill-opacity="0.06"/>
+    <rect x="60" y="648" width="4" height="54" fill="#E8835C"/>
+    <text x="92" y="668" font-family="Segoe UI" font-size="18" fill="#FFFFFF"><tspan font-weight="bold" fill="#E8835C">为什么放这页：</tspan>逐行读模板的评审者、合并前先修的作者——</text>
+    <text x="92" y="692" font-family="Segoe UI" font-size="18" fill="#FFFFFF">以及 GitHub 上完整公开的往来记录。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="1000 701 220 19">
+    <text x="1220" y="716" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">17 / 23</text>
+  </g>
+</svg>

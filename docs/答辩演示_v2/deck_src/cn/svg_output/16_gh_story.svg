@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" data-pptx-page-role="content">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0E2A47"/>
+  <path id="deco-cn-16a" data-pptx-role="decoration" d="M60 30H1220 M60 690H1220 M60 30V690 M1220 30V690" stroke="#A0C8EB" stroke-width="1" opacity="0.3" fill="none"/>
+  <g id="topbar" data-pptx-bounds="60 30 1160 40">
+    <text x="60" y="52" font-family="Segoe UI" font-size="19" font-weight="bold" fill="#FFFFFF" letter-spacing="3">第三幕 <tspan fill="#E8835C">·</tspan> GitHub 的故事</text>
+    <text x="1220" y="52" text-anchor="end" font-family="Consolas, monospace" font-size="17" fill="#7FA8CE" letter-spacing="2">SHEET 16/23</text>
+    <line x1="60" y1="66" x2="1220" y2="66" stroke="#A0C8EB" stroke-width="1" opacity="0.4"/>
+  </g>
+  <g id="page-title" data-pptx-bounds="60 100 700 130">
+    <text x="60" y="122" font-family="Segoe UI" font-size="18" font-weight="bold" fill="#E8835C" letter-spacing="5">四个人 + 一个仓库，怎么保持不乱</text>
+    <text x="60" y="176" font-family="Segoe UI" font-size="40" font-weight="bold" fill="#FFFFFF">56 个 pull request，<tspan x="60" dy="46">零次直推 main。</tspan></text>
+  </g>
+  <g id="stat-prs" data-pptx-bounds="60 268 280 130">
+    <rect x="60" y="268" width="280" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="60" y="268" width="280" height="4" fill="#E8835C"/>
+    <text x="84" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">56</text>
+    <text x="84" y="360" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">个 PR · 11-07 → 11-25</text>
+  </g>
+  <g id="stat-users" data-pptx-bounds="345 268 310 130">
+    <rect x="345" y="268" width="310" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="345" y="268" width="310" height="4" fill="#E8835C"/>
+    <text x="369" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">4</text>
+    <text x="369" y="360" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">个账号 · R1 42 · R4 8 · R2 5 · R3 1</text>
+  </g>
+  <g id="stat-review" data-pptx-bounds="660 268 285 130">
+    <rect x="660" y="268" width="285" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="660" y="268" width="285" height="4" fill="#E8835C"/>
+    <text x="684" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">100<tspan fill="#FFD9A0" font-size="26">%</tspan></text>
+    <text x="684" y="360" font-family="Segoe UI" font-size="15" fill="#7FA8CE" letter-spacing="1">经 PR + 评审 · 规则强制</text>
+  </g>
+  <g id="stat-days" data-pptx-bounds="950 268 270 130">
+    <rect x="950" y="268" width="270" height="130" fill="#FFD9A0" fill-opacity="0.05" stroke="#A0C8EB" stroke-width="1"/>
+    <rect x="950" y="268" width="270" height="4" fill="#E8835C"/>
+    <text x="974" y="326" font-family="Consolas, monospace" font-size="46" font-weight="bold" fill="#FFFFFF">21 <tspan fill="#FFD9A0" font-size="26">天</tspan></text>
+    <text x="974" y="360" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">建仓 → 报告合入</text>
+  </g>
+  <g id="repo-qr" data-pptx-bounds="1098 428 152 176">
+    <image href="../images/repo_qr.png" x="1108" y="428" width="132" height="132" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="1108" y="428" width="132" height="132" fill="none" stroke="#A0C8EB" stroke-width="1"/>
+    <text x="1174" y="586" text-anchor="middle" font-family="Segoe UI" font-size="13" fill="#7FA8CE">扫码看仓库</text>
+  </g>
+  <g id="rule-1" data-pptx-bounds="60 440 1000 82">
+    <rect x="60" y="440" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="466" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">规矩 1</text>
+    <text x="88" y="490" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">分支名带作者角色：</tspan><tspan font-family="Consolas, monospace" fill="#FFD9A0">r2-cloud-1109</tspan> · <tspan font-family="Consolas, monospace" fill="#FFD9A0">r4-report-v3</tspan>，<tspan x="88" dy="28">谁做了什么一目了然。</tspan></text>
+  </g>
+  <g id="rule-2" data-pptx-bounds="60 522 1000 82">
+    <rect x="60" y="522" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="548" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">规矩 2</text>
+    <text x="88" y="572" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">组员的 PR 由本人账号提交。</tspan>负责人只评审与合并——<tspan x="88" dy="28">作者留痕真实。</tspan></text>
+  </g>
+  <g id="rule-3" data-pptx-bounds="60 604 1000 78">
+    <rect x="60" y="604" width="4" height="66" fill="#FFD9A0"/>
+    <text x="88" y="630" font-family="Consolas, monospace" font-size="15" fill="#FFD9A0">规矩 3</text>
+    <text x="88" y="648" font-family="Segoe UI" font-size="19" fill="#C4D9EC"><tspan font-weight="bold" fill="#FFFFFF">每次合并都要一个 approve</tspan>——包括负责人的 PR，<tspan x="88" dy="26">ruleset 强制执行。</tspan></text>
+  </g>
+    <g id="footer" data-pptx-bounds="60 682 1160 25">
+    <text x="60" y="700" font-family="Segoe UI" font-size="14" fill="#7FA8CE" letter-spacing="1">仓库：github.com/huankechong/smart-greenhouse · 规则集：protect-main，11-07 建立</text>
+    <text x="1220" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#7FA8CE">16 / 23</text>
+  </g>
+</svg>
