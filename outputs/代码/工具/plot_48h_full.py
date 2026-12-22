@@ -76,15 +76,22 @@ a.legend(loc="lower right", bbox_to_anchor=(0.80, 0.02), fontsize=9, ncol=2, fra
 # ===== 状态带 =====
 a = ax[3]; cols = {"待命": "#86efac", "等土吸水": "#fde047"}
 for i in range(3):
-    a.fill_between(x[i], 0, 1, color=[cols.get(r['state'], "#e5e7eb") for r in main[i]], step="mid", lw=0)
+    # [AR42] fill_between 不接受逐点颜色列表（原写法静默无效）；按连续同态区间分段画
+    seg_start = 0
+    states = [r['state'] for r in main[i]]
+    for k in range(1, len(states) + 1):
+        if k == len(states) or states[k] != states[seg_start]:
+            a.axvspan(x[i][seg_start], x[i][k - 1], ymin=0, ymax=1/2.05,
+                      color=cols.get(states[seg_start], "#e5e7eb"), lw=0)
+            seg_start = k
 a.set_yticks([]); a.set_ylim(0, 2.05); a.set_ylabel("状态", fontsize=11)
 a.legend(handles=[Patch(color="#86efac", label="待命（未触发浇水）")], loc="upper left", fontsize=9, frameon=False)
-for (_, e) in bounds[1:]:
-    for kk in range(4): ax[kk].axvspan(e - GAP, e, color="#fca5a5", alpha=(.75 if kk == 3 else .3), lw=0)
+for (s_, _) in bounds[1:]:                      # [AR42] 空隙在段起点之前 (s-GAP, s)；原用段尾 e 画到了真实数据上
+    for kk in range(4): ax[kk].axvspan(s_ - GAP, s_, color="#fca5a5", alpha=(.75 if kk == 3 else .3), lw=0)
 for i, (s, e) in enumerate(bounds):
     lab = f"段 {i + 1}　{e - s:.2f} h" + ("　← 最长单段" if abs((e - s) - longest) < 1e-6 else "")
     ax[3].text((s + e) / 2, 1.58, lab, ha="center", va="center", fontsize=9.5, color="#374151", clip_on=False)
-    if i < 2: ax[3].text(e - GAP / 2, 1.58, "重启", ha="center", va="center", fontsize=8.5, color="#b91c1c", clip_on=False)
+    if i > 0: ax[3].text(s - GAP / 2, 1.58, "重启", ha="center", va="center", fontsize=8.5, color="#b91c1c", clip_on=False)   # [AR42] 标语跟着空隙走（段 2/3 起点前）
 ax[3].set_xlabel(f"运行时间（h）　累计 {total:.1f} h = 四段之和；红色竖缝 = 重启（共 {reboots} 次）", fontsize=11)
 fig.text(0.985, 0.985, f"数据 {n_all:,} 条 · 累计约 {total:.0f} h（跨 {reboots} 次重启）· 最长单段连续 {longest:.2f} h · 土壤通道有效 {soil_valid_h:.1f} h",
          ha="right", va="top", fontsize=10.5, color="#374151")

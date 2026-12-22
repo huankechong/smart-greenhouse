@@ -52,6 +52,7 @@
 
 // ==================== 状态 ====================
 unsigned long onStartMs   = 0;       // 本次吸合起始时刻
+unsigned long timedOffAt  = 0;       // 0 = 无定时（[AR42] 前移声明供 doOff 清零）
 unsigned long totalOnMs   = 0;       // 累计吸合时长（跨多次）
 bool          relayOnFlag = false;
 bool          autoMode    = false;
@@ -94,6 +95,7 @@ void doOn(const char* why) {
 }
 
 void doOff(const char* why) {
+  timedOffAt = 0;                               // [AR42] 任何断开都清定时（原硬上限断开不清 → 下次 on 立即被残留定时误断）
   if (!relayOnFlag) { Serial.println(F("[提示] 已经是断开状态")); return; }
   unsigned long d = millis() - onStartMs;
   totalOnMs += d;
@@ -102,8 +104,6 @@ void doOff(const char* why) {
   Serial.printf("[动作] 继电器断开 —— %s（本次吸合 %.1f 秒）\n", why, d / 1000.0);
 }
 
-// htimed 到点自动断开
-unsigned long timedOffAt = 0;   // 0 = 无定时
 
 void handleCmd(String cmd) {
   cmd.trim();
@@ -138,6 +138,7 @@ void handleCmd(String cmd) {
   if (low.startsWith("w ")) {
     long sec = cmd.substring(2).toInt();
     if (sec <= 0) { Serial.println(F("[错误] 秒数要大于 0，例：w 10")); return; }
+    if ((unsigned long)sec > MAX_ON_MS / 1000UL) sec = MAX_ON_MS / 1000UL;  // [AR42] 先截断再乘：原先乘后比可被 32 位溢出绕过上限
     unsigned long ms = (unsigned long)sec * 1000UL;
     if (ms > MAX_ON_MS) {
       Serial.printf("[保护] %ld 秒超过上限 %lu 秒，已按上限执行\n", sec, MAX_ON_MS / 1000UL);
@@ -180,8 +181,7 @@ void loop() {
   unsigned long now = millis();
 
   // ---- 定时断开（w N 指令）----
-  if (timedOffAt && relayOnFlag && now >= timedOffAt) {
-    timedOffAt = 0;
+  if (timedOffAt && relayOnFlag && (long)(now - timedOffAt) >= 0) {   // [AR42] 差值判防 49.7 天回绕
     doOff("定时到点");
     Serial.println(F("[提示] 已停止。记录一下：本次出水量 = ? ml"));
   }

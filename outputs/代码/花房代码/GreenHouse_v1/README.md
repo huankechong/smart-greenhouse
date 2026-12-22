@@ -29,7 +29,7 @@
 
 | 库 | 锁定版本 | 用途 |
 |---|---|---|
-| DHT sensor library | 1.4.7 | DHT11 |
+| DHT sensor library for ESPx (DHTesp) | 1.19.0 | DHT11。⚠️ 不要用 Adafruit DHT 1.4.7：关中断忙等超时不退出，core 3.x 会触发 IWDT 反复重启（AR42） |
 | Adafruit Unified Sensor | 1.1.15 | DHT 依赖 |
 | U8g2 | 2.36.19 | OLED |
 | PubSubClient | 2.8.0 | 巴法云 MQTT |
@@ -37,7 +37,7 @@
 Arduino CLI 复现命令：
 
 ```bash
-arduino-cli lib install "DHT sensor library@1.4.7" \
+arduino-cli lib install "DHT sensor library for ESPx@1.19.0" \
   "Adafruit Unified Sensor@1.1.15" "U8g2@2.36.19" "PubSubClient@2.8.0"
 ```
 
@@ -74,7 +74,7 @@ v1.9 起页面要求简易令牌：访问格式为 `http://<ESP32_IP>/?k=<WEB_TO
 
 v1.9 使用 LittleFS 保存 `/gh.csv`，每 10 s 一行，独立于 MQTT 与 Web 开关。
 
-- 串口发 `dump`：导出全量 CSV（仅在停机后执行；约 600 KB 会阻塞数秒）。
+- 串口发 `dump`：导出全量 CSV。⚠️ 115200 波特下 970 KB 需约 **84 秒**同步阻塞（AR42 实测口径，原"数秒"误写）；固件已加保护：浇水期发 dump 会先强制断泵。仍建议停机后执行。
 - 串口发 `clearlog`：清空记录（操作前必须确认已导出）。
 - 重启会写入 `#BOOT` 分隔行；`sec` 是相对秒数，绝对时间用起表人工记录换算。
 
@@ -90,7 +90,7 @@ v1.9 使用 LittleFS 保存 `/gh.csv`，每 10 s 一行，独立于 MQTT 与 Web
 - AR10：`docs/审计报告/AR10_GreenHouse项目代码全面审计_2026-10-20.md`
 - AR16/AR17：防除零、硬停机、编译守卫
 - AR38：v1.9 本地记录与三轮固件审计
-- AR39：48h 数据分析（27.8 h 窗口，土壤通道有效 13 h）
+- AR39/AR40：48h 数据分析（全量 68h 累计口径；土壤通道有效 14.93 h，11-20 12:00 起 GND 轨接触不良锁死）
 
 ## 九、已知限制
 

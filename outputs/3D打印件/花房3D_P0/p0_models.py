@@ -16,7 +16,9 @@
     python p0_models.py                # 出 STL + 预览图 + 校验报告
     python p0_models.py --preview-only # 只重出预览图，不碰 STL
 """
-import os
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "花房3D_整机装配"))
+import dims as _D   # [AR42] 实物尺寸唯一真相源
 import sys
 import json
 import importlib.util
@@ -85,7 +87,7 @@ PARAMS = {
     "clip": {
         # ---------- 2026-10-23 改方案 B：土插式（不夹盆沿）----------
         # 与 01b 同理：实盆壁厚 10~20mm 范围太宽，刚性双爪无法覆盖 → 改插土针
-        "tube_od": 10.0,         # [2026-10-23 实测] 硅胶管外径 10mm (内径 8.5)
+        "tube_od": _D.TUBE_OD,   # [AR42] 从 dims 派生（实测 10mm）
         "ring_inner_d": 10.4,    # [2026-11-24 改] 原 10.6 → 10.4：单边余量 0.2，插拔顺且不晃
         # 插土针：细长方条，插进土里把管环架高
         "pin_t": 3.2,            # [2026-11-24 改] 针厚（X）原 4.0 → 3.2（明显变细，实心 PLA 仍够）

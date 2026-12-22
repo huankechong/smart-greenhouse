@@ -570,12 +570,7 @@ def main():
     if PREVIEW_ONLY:
         print("（--preview-only：未写 STL / check_report）")
 
-    rows = []
-    for (key, cn, fn, p), r in zip(BUILDERS, reports):
-        bx = r["bbox_mm"]
-        rows.append((fn(p), cn, f"{bx[0]}×{bx[1]}×{bx[2]} mm   ~{r['est_mass_g_PLA']} g"))
-    sheet_all(rows, os.path.join(PREVIEW_DIR, "00_P1P2_总览.png"))
-    print("总览图:", os.path.join(PREVIEW_DIR, "00_P1P2_总览.png"))
+    # [AR42] 此处原有一段与上方完全重复的总览图重建循环（重复渲染一遍），已删
 
 
 if __name__ == "__main__":

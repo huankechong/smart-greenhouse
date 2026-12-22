@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """花房 3D 全套审计：几何自检 + 装配干涉 + 文档对账"""
-import os, sys, glob, re, json
+import os, sys, sys, glob, re, json
 import numpy as np
 import trimesh
 from trimesh.boolean import intersection
@@ -14,6 +14,7 @@ print("=" * 70)
 stl_files = sorted(f for f in glob.glob(os.path.join(ROOT, "**", "*.stl"), recursive=True)
                    if "切片_" not in f and "\\切片_" not in f)   # 切片目录里的合并件/复制件不参与设计审计
 rows = []
+_selfcheck_fails = []                       # [AR42] STL 自检失败清单
 for f in stl_files:
     m = trimesh.load(f)
     rows.append((os.path.relpath(f, ROOT), m))
@@ -22,20 +23,25 @@ for f in stl_files:
     is_combo = ("组合件" in f)
     if is_combo:
         _ps = m.split(only_watertight=False)
-        _inter = 0.0
-        if len(_ps) == 2:
-            from trimesh.boolean import intersection as _ix
-            try:
-                _inter = float(_ix(_ps, engine="manifold").volume)
-            except Exception:
-                _inter = 0.0
+        _inter_ok = True                        # [AR42] 原来只查 len==2 且异常置 0 放行；改为任意体数两两查、异常判失败
+        from trimesh.boolean import intersection as _ix
+        for _i in range(len(_ps)):
+            for _j in range(_i + 1, len(_ps)):
+                try:
+                    _v = float(_ix([_ps[_i], _ps[_j]], engine="manifold").volume)
+                except Exception:
+                    _inter_ok = False; break
+                if _v > 1.0:
+                    _inter_ok = False; break
         ok = (m.is_watertight and all(p.is_watertight for p in _ps)
-              and abs(m.bounds[0][2]) < 1e-6 and _inter < 1.0)
+              and abs(m.bounds[0][2]) < 1e-6 and _inter_ok)
     else:
         ok = m.is_watertight and m.body_count == 1 and abs(m.bounds[0][2]) < 1e-6
     print("%s %-46s %-24s %8.1f g  tri=%d" % (
         "OK " if ok else "!! ", os.path.relpath(f, ROOT).replace("\\", "/"),
         str(np.round(m.extents, 1).tolist()), m.volume * 1.24 / 1000, len(m.faces)))
+    if not ok:
+        _selfcheck_fails.append(os.path.relpath(f, ROOT))
 
 print()
 print("=" * 70)
@@ -59,6 +65,8 @@ def bbox_overlap(a, b, tol=0.0):
     return np.all(a.bounds[0] - tol <= b.bounds[1]) and np.all(b.bounds[0] - tol <= a.bounds[1])
 
 hits = []
+expected = []                               # [AR42] 预期配合重叠（设计使然）
+errors = []                                     # [AR42] 显式错误收集（布尔崩溃/自检失败）
 for i in range(len(items)):
     for j in range(i + 1, len(items)):
         a, b = items[i][0], items[j][0]
@@ -67,16 +75,34 @@ for i in range(len(items)):
         try:
             inter = intersection([a, b], engine="manifold")
             v = float(inter.volume) if len(inter.faces) else 0.0
-        except Exception:
-            v = -1.0
+        except Exception as _e:
+            errors.append("布尔求交崩溃: %s × %s (%s)" % (items[i][2], items[j][2], _e))  # [AR42] 原 v=-1 被 >1.0 放行
+            continue
         if v > 1.0:
-            hits.append((items[i][2] or items[i][1], items[j][2] or items[j][1], v))
+            n1, n2 = items[i][2] or items[i][1], items[j][2] or items[j][1]
+            # [AR42] 示意性配合白名单：这些重叠是设计使然（土填盆/支架插土/盖压桶沿/管接嘴/植株长在土里），
+            # 旧版一直打印它们但 exit 0。显式声明为"预期重叠"，其余重叠才判失败。
+            EXPECTED = {frozenset(x) for x in [
+                ("花盆", "土壤"), ("土壤", "传感器土插支架"), ("水箱", "水箱盖"),
+                ("土壤", "水管末端夹(土插)"), ("土壤", "土壤传感器板"),
+                ("光敏电阻座", "光敏模块"), ("泵出水嘴", "水管"),
+                ("花盆", "主茎"), ("土壤", "主茎"),
+                ("OLED 45°支架", "OLED 屏"),          # 板嵌槽（AR42 坐标修正后正常配合）
+                ("OLED 45°支架", "OLED 杜邦头")]}      # 杜邦头穿底座竖槽
+            if frozenset((n1, n2)) in EXPECTED:
+                expected.append((n1, n2, v))
+            else:
+                hits.append((n1, n2, v))
 
+if expected:
+    print("  预期配合重叠 %d 处（设计使然，不判失败）:" % len(expected))
+    for n1, n2, v in sorted(expected, key=lambda x: -x[2]):
+        print("    %-18s × %-18s  %10.1f mm3" % (n1, n2, v))
 if hits:
     for n1, n2, v in sorted(hits, key=lambda x: -x[2]):
-        print("  %-18s × %-18s  %10.1f mm3" % (n1, n2, v))
+        print("  !! %-18s × %-18s  %10.1f mm3" % (n1, n2, v))
 else:
-    print("  无干涉")
+    print("  无意外干涉")
 
 print()
 print("=" * 70)
@@ -105,3 +131,13 @@ print()
 print("=" * 70)
 print("③ 文档数字对账：已停用（口径改切片实测，见本文件注释）")
 print("=" * 70)
+
+# [AR42] 失败必须非零退出：原任何失败都 exit 0，链式调用/CI 全绿假象
+print()
+if hits or errors or _selfcheck_fails:
+    print("审计未通过：干涉 %d 处 / 错误 %d 条 / 自检失败 %d 件" % (len(hits), len(errors), len(_selfcheck_fails)))
+    for e in errors: print("  !! " + e)
+    for f in _selfcheck_fails: print("  !! 自检失败 " + f)
+    sys.exit(1)
+print("审计通过")
+sys.exit(0)

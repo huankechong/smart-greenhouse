@@ -261,7 +261,7 @@ def build():
         P.append(f'<text x="{pos_x(n)-5:.1f}" y="{letter_y(L)-3:.1f}" text-anchor="end" font-size="5.5" font-weight="600" fill="#854F0B">{lab}</text>')
 
     # ---------- 6) 信号线（虚线=信号；竖直段跨红/蓝轨处垫板色 halo=跨越不搭接） ----------
-    # 直插模块信号：ESP32 针顶 → 同位号 b 列孔（D34→b21 / D35→b25 / D33→b27），从孔右侧 8px 下落
+    # 直插模块信号：ESP32 针顶 → 同位号 b 列孔（D34→b21 / D35→b22 / D33→b27），从孔右侧 8px 下落
     # 板外件信号：针顶 → 左上 OLED/LED 盒；继电器：针顶 → 右侧绕行 → 凸台顶入
     # ---------- 6) 信号线（虚线=信号；v5.5：全部从板旁 ESP32 针尖出发） ----------
     # 上排 8 针（D34/D35/D33/D32/D25/D27/D26/VIN）→ 针尖上行出盒顶 y=320 → 左行 → 分组进板
@@ -539,7 +539,7 @@ FOOT = '''  </svg>
     <tr><td>3V3 针顶（i1）</td><td>→ 红轨近 1 端孔</td><td>杜邦·红（公-母）</td><td>直连；全板 3V3 母线起点</td><td>#1</td></tr>
     <tr><td>GND 针顶（i2）</td><td>→ 蓝轨近 1 端孔</td><td>杜邦·黑（公-母）</td><td>直连；<b>单点共地</b></td><td>#2</td></tr>
     <tr><td>D34 针顶（a4）</td><td>→ 土壤 OUT</td><td>杜邦·黄（公-母）</td><td>针顶→<b>b21</b>（与土壤 OUT 针 a21 同条连通）；ADC1</td><td>#7</td></tr>
-    <tr><td>D35 针顶（a5）</td><td>→ 光敏 AO</td><td>杜邦·紫（公-母）</td><td>针顶→<b>b25</b>（与 AO 针 a25 同条连通）；ADC1</td><td>#10</td></tr>
+    <tr><td>D35 针顶（a5）</td><td>→ 光敏 AO</td><td>杜邦·紫（公-母）</td><td>针顶→<b>b22</b>（与 AO 针 a22 同条连通）；ADC1</td><td>#10</td></tr>
     <tr><td>D33 针顶（a7）</td><td>→ DHT11 DATA</td><td>杜邦·白（公-母）</td><td>针顶→<b>b27</b>（与 DATA 针 a27 同条连通）</td><td>#13</td></tr>
     <tr><td>D32 针顶（a6）</td><td>→ 浮球节点（位 18）</td><td>杜邦·绿（公-母）</td><td>针顶→<b>e18</b>（节点同条，外接 1kΩ 上拉；滤抖由固件完成）</td><td>#19</td></tr>
     <tr><td>D21 针顶（i11）</td><td>→ OLED SDA</td><td>杜邦·绿（母-母）</td><td>板外直连（04 屏架）；I2C 数据</td><td>#20</td></tr>
