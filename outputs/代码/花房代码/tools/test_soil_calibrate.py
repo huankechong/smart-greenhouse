@@ -37,6 +37,11 @@ def check(name, cond, detail=""):
 def main():
     random.seed(20261020)
 
+    print("0. 路径回归")
+    # [AR42] 原 parents[2]+漏"代码"层双重错，16/16 全绿却放过 --write 必败路径
+    check("MAIN_INO 指向真实存在的主程序", mod.MAIN_INO.exists(), str(mod.MAIN_INO))
+
+    print()
     print("1. 异常值剔除")
     # 30 个正常样本围绕 3200，加 1 个极端跳变 4095
     vals = [3200 + random.randint(-20, 20) for _ in range(30)] + [4095]
@@ -100,9 +105,10 @@ def main():
     if FAILED:
         print(f"自测失败：{len(FAILED)} 项未通过 → {FAILED}")
         return 1
-    print("自测全部通过（16 项）")
+    print("自测全部通过（17 项）")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+

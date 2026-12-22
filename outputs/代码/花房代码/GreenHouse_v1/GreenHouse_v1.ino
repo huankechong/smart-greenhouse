@@ -45,7 +45,7 @@
  */
 
 // ==================== 功能开关（按周开启） ====================
-#define EN_DHT  1   // 2026-11-18 启用：三针版已插 a26–a28，D33→b27，DHT lib 1.4.7 已装
+#define EN_DHT  1   // 三针版已插 a26–a28，D33→b27；驱动 DHTesp 1.19（AR42 换，见 readSensors 注释）
 #define EN_OLED  1   // 2026-11-18 启用：屏已接（VCC/GND→下轨、SDA→D21、SCL→D22），U8g2 2.36.19 已装
 #define EN_WATER  1   // 标定与水位保护都实测通过 → 全自动闭环（=1 会真实出水）
 #define EN_WIFI  1   // 连 CPE 网络；云端曲线记录
@@ -124,8 +124,10 @@ unsigned long lastMqttRetry = 0;
 
 // ==================== 传感器/OLED 对象 ====================
 #if EN_DHT
-#include <DHT.h>
-DHT dht(PIN_DHT, DHT11);
+#include <DHTesp.h>                             // [AR42] Adafruit DHT 1.4.7 在关中断区按循环次数计超时且
+DHTesp dht;                                     //   超时不提前退出，core 3.x 下单次可关中断数百 ms → CPU1 IWDT panic
+                                                //   （12-04 反复重启根因）。DHTesp 每边沿按 micros() 硬超时 90µs、
+                                                //   超时立即退出临界区：最坏 83×90µs≈7.5ms，远低于 300ms 看门狗
 #endif
 #if EN_OLED
 #include <Wire.h>
@@ -191,8 +193,13 @@ void readSensors() {
   gSoilPct  = safeMap(gSoilRaw, SOIL_RAW_WET, SOIL_RAW_DRY, 100, 0);   // v1.6: 防除零
   gLightRaw = readAverage(PIN_LIGHT);
 #if EN_DHT
-  gHum  = dht.readHumidity();
-  gTemp = dht.readTemperature();
+  TempAndHumidity th = dht.getTempAndHumidity();   // [AR42] 一次读帧同时取两值（原两次读 = 两帧，还可能不一致）
+  gHum  = th.humidity;
+  gTemp = th.temperature;
+  // [AR42] 物理区间过滤：DHT11 接触不良时会吐出通过校验和的近零帧（0.3℃/0%），
+  // 照单全收会污染 OLED/CSV/云端。超区间一律置 NAN，走各处已有的 -- 降级路径。
+  if (isnan(gHum)  || gHum  <= 0 || gHum  > 100) gHum  = NAN;
+  if (isnan(gTemp) || gTemp < -10 || gTemp > 60) gTemp = NAN;
 #endif
 }
 
@@ -214,7 +221,7 @@ void levelTick() {
     if (levelSame < LEVEL_STABLE_N) levelSame++;
   } else {
     levelLast = rawLow;
-    levelSame = 0;
+    levelSame = 1;                              // [AR42] 本次即第 1 次一致；原置 0 导致翻转实际需 N+1 次
   }
   if (levelSame >= LEVEL_STABLE_N) {              // v1.6: 原 >= N-1 实际只等 2 次（200ms），与注释不符
     if (!gLevelReady) {
@@ -238,13 +245,18 @@ void printSensors() {
   Serial.printf(" | 水位=%s", gLevelLow ? "低!!" : "正常");
 #endif
 #if EN_DHT
-  if (!isnan(gTemp)) Serial.printf(" | 温度=%.1fC 气湿=%.0f%%", gTemp, gHum);
+  if (!isnan(gTemp) && !isnan(gHum)) Serial.printf(" | 温度=%.1fC 气湿=%.0f%%", gTemp, gHum);
 #endif
   Serial.println();
 }
 
 // ---------- 状态灯：绿=正常 / 红=缺水 / 红300ms闪=浇水中 / 红100ms快闪=保护冷却 / 红1s慢闪=水位低 ----------
 void updateStatusLed() {
+  if (waterState == 3) {                        // [AR42] 远程手动浇水：红灯常亮（原漏此态，manualWaterStart 点的灯同拍被覆盖）
+    digitalWrite(PIN_LED_R, HIGH);
+    digitalWrite(PIN_LED_G, LOW);
+    return;
+  }
   if (waterState == 1) {                        // 浇水中：红灯 300ms 闪烁
     digitalWrite(PIN_LED_R, (millis() / 300) % 2);
     digitalWrite(PIN_LED_G, LOW);
@@ -360,11 +372,16 @@ void waterTick() {
 
 #if EN_WATER
 void manualWaterStart(unsigned long ms) {       // 远程手动浇水启动（v1.1 改非阻塞，实际计时在 waterTick 状态3）
-  if (waterState >= 1 && waterState <= 2) {     // [P31] 自动周期进行中拒绝手动：打断会污染状态机计数
-    Serial.println("[远程] 拒绝：自动浇水进行中，请稍后再试");
+  if (waterState != 0) {                        // [AR42] 原只拒 1/2：状态3 重复 on 会重置计时无限拉长出水；
+                                                //   状态4（冷却保护）被放行 → 一条远程 on 击穿 10 分钟防洪冷却并清零轮数
+    Serial.println("[远程] 拒绝：浇水/复测/手动/冷却进行中，请稍后再试");
     return;
   }
 #if EN_LEVEL
+  if (!gLevelReady) {                           // [AR42] 开机后浮球尚未消抖完成（首拍 mqtt 先于 levelTick），
+    Serial.println("[远程] 拒绝：水位状态未就绪，请稍后再试");   //   残留 on 消息可在空桶时直接开泵
+    return;
+  }
   if (gLevelLow) {                              // v1.2：没水就别让泵空转
     Serial.println("[远程] 拒绝：水位过低，请先给蓄水瓶补水");
     return;
@@ -396,12 +413,19 @@ void mqttCallback(char* topic, byte* payload, unsigned int len) {
   }
 }
 
-void mqttConnect() {                            // 非阻塞重连
+void mqttConnect() {                            // [AR42] mqtt.connect 内部是同步 DNS+TCP，并非真非阻塞
   unsigned long now = millis();
   if (mqtt.connected() || now - lastMqttRetry < MQTT_RETRY_MS) return;
-  lastMqttRetry = now;
+#if EN_WATER
+  // [AR42] 泵运转期间禁止重连：外网断连时 connect 可阻塞数秒，会把 2s 浇水拖长、
+  // 饿死 levelTick/handleClient。宁可这几秒不上云，不能拖泵。
+  if (waterState == 1 || waterState == 3) { lastMqttRetry = now; return; }
+#endif
   Serial.print("[MQTT] 连接巴法云...");
-  if (mqtt.connect(MQTT_UID)) {                 // [P16] MQTT_UID 本就是 const char*，无需 String 中转
+  bool ok = mqtt.connect(MQTT_UID);             // [P16] MQTT_UID 本就是 const char*，无需 String 中转
+  lastMqttRetry = millis();                     // [AR42] 计时放在阻塞调用之后：原来写在前面，
+                                                //   一次超时 ≥ 重试间隔时下一拍立即再阻塞，主循环近乎全陷在 connect
+  if (ok) {
     Serial.println("成功");
     mqtt.subscribe(TOPIC_CMD);
   } else {
@@ -459,7 +483,7 @@ void handleRoot() {                             // 局域网保底网页（答�
   String h = "<meta charset='utf-8'><h2>智能花房养护站</h2>";
   h += "<p>土壤湿度: " + String(gSoilPct) + "%</p><p>光照raw: " + String(gLightRaw) + "</p>";
 #if EN_DHT
-  if (!isnan(gTemp)) h += "<p>温度: " + String(gTemp, 1) + " C | 气湿: " + String(gHum, 0) + "%</p>";
+  if (!isnan(gTemp) && !isnan(gHum)) h += "<p>温度: " + String(gTemp, 1) + " C | 气湿: " + String(gHum, 0) + "%</p>";
 #endif
 #if EN_LEVEL
   h += String("<p>水位: ") + (gLevelLow ? "<b style='color:#c00'>过低</b>" : "正常") + "</p>";
@@ -523,7 +547,7 @@ void setup() {
   // v1.3 的上电毛刺消除已在 setup 开头完成（v1.6 前移，见上方）
 
 #if EN_DHT
-  dht.begin();
+  dht.setup(PIN_DHT, DHTesp::DHT11);
 #endif
 #if EN_OLED
   // 11-18 加：I2C 扫描（无表环境下的屏诊断——扫到 0x3C 才说明 VCC/GND/SDA/SCL 四线全通）
@@ -553,6 +577,8 @@ void setup() {
     Serial.println("\n[WiFi] 连接失败（确认用2.4GHz热点）——本地功能不受影响");
 #endif
 #if EN_MQTT
+  espClient.setTimeout(2000);                   // [AR42] WiFiClient 连接/读超时 15s→2s（PubSubClient 默认 15s，
+  mqtt.setSocketTimeout(2);                     //   外网断连时单次 connect 最长阻塞 15s，拖死浇水与网页）
   mqtt.setServer(MQTT_SERVER, MQTT_PORT);
   mqtt.setCallback(mqttCallback);
 #endif
@@ -607,7 +633,11 @@ void logTick() {
                  now / 1000, gSoilPct, gLightRaw,
                  isnan(gTemp) ? -999.0 : gTemp,          // [P4] -999=读失败，区别于真实 0℃
                  isnan(gHum) ? -999 : (int)gHum, st,
+#if EN_LEVEL
                  gLevelLow ? "低" : "正常");
+#else
+                 "--");                                  // [AR42] EN_LEVEL=0 时不假报"正常"
+#endif
   if (wr < 0) {                                          // [P5] 写失败（多为空间满）
     if (logCount % 60 == 0) Serial.println("[记录] 写入失败！Flash 可能已满");
   }
@@ -619,6 +649,14 @@ void logTick() {
 }
 
 void logDump() {
+#if EN_WATER
+  // [AR42] 全量导出在 115200 下可达数十秒同步阻塞；浇水期误发 dump 会把泵锁在吸合态抽干水箱。
+  // 先导前断泵复位，宁可中断一轮浇水。
+  if (waterState == 1 || waterState == 3) {
+    relayOff(); waterState = 0; waterRounds = 0; waterTimer = millis();
+    Serial.println("[保护] 导出前强制断泵（dump 会长时间阻塞主循环）");
+  }
+#endif
   if (logFile) logFile.flush();
   File f = LittleFS.open("/gh.csv", "r");
   if (!f) { Serial.println("[记录] 无文件"); return; }
@@ -669,7 +707,7 @@ void loop() {
     snprintf(val, sizeof(val), "%d", gLightRaw);
     row(26, "光照", val);
 #if EN_DHT
-    if (!isnan(gTemp)) {
+    if (!isnan(gTemp) && !isnan(gHum)) {
       snprintf(val, sizeof(val), "%.1f℃", gTemp);
       row(38, "气温", val);
       snprintf(val, sizeof(val), "%.0f%%", gHum);
@@ -682,7 +720,11 @@ void loop() {
     row(38, "气温", "--");
     row(50, "气湿", "--");
 #endif
+#if EN_LEVEL
     row(62, "水位", gLevelLow ? "低!!" : "正常");
+#else
+    row(62, "水位", "--");                               // [AR42] EN_LEVEL=0 不假报"正常"
+#endif
     u8g2.sendBuffer();
   }
 #endif
@@ -696,12 +738,23 @@ void loop() {
   if (Serial.available()) {
     String cmd = Serial.readStringUntil('\n'); cmd.trim();
     if (cmd == "dump") logDump();
+    else if (cmd == "formatfs YES") {           // [AR42] 新板/擦过 Flash 的板子 LittleFS.begin(false) 永远挂载失败，
+      Serial.println("[记录] 格式化 LittleFS...");   //   原来没有任何初始化入口，本地记录永久瘫痪
+      if (logFile) { logFile.close(); }
+      logReady = false;
+      if (LittleFS.format() && LittleFS.begin(false)) {
+        logFile = LittleFS.open("/gh.csv", "a");
+        if (logFile) { logFile.println("sec,soil_pct,lux,temp,hum,state,level"); logFile.flush(); logCount = 0; logReady = true; }
+      }
+      Serial.println(logReady ? "[记录] 格式化完成，记录就绪" : "[记录] 格式化失败");
+    }
     else if (cmd == "clearlog") {
       if (logFile) logFile.close();
       LittleFS.remove("/gh.csv");
       logFile = LittleFS.open("/gh.csv", "a");
-      if (!logFile) { Serial.println("[记录] 清空后重开失败！"); }
+      if (!logFile) { logReady = false; Serial.println("[记录] 清空后重开失败！本地记录停用（重启或 formatfs 恢复）"); }
       else {
+        logReady = true;
         logFile.println("sec,soil_pct,lux,temp,hum,state,level"); logFile.flush();
         logCount = 0;
         Serial.println("[记录] 已清空，重新开始");

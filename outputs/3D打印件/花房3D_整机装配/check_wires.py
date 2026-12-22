@@ -18,14 +18,21 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_assembly as BA
 
-TARGETS = ["花盆", "土壤", "水箱", "水箱盖", "面包板", "ESP32", "继电器",
-           "OLED 45°支架", "OLED 屏", "DHT11 座", "底盘左片", "底盘右片",
-           "水泵", "水泵固定座", "连接块", "水管末端夹", "水管",
-           "浮球法兰", "浮球本体", "浮球杆", "土壤传感器板", "传感器盆沿挂钩"]
+# [AR42] 改为排除白名单：原手动 TARGETS 用旧件名（"传感器盆沿挂钩"已改名"传感器土插支架"、
+# "水泵固定座"已废弃），且漏列光敏/LED/DHT 本体——跳线穿入这些件零报警。
+# 现在默认检查全部实体，只排除细节件与流体/浸没件（与 audit.py DETAIL 同口径）。
+EXCLUDE_PREFIX = ("跳线", "M3×6", "面包板孔阵", "面包板中央沟", "面包板电源轨",
+                  "ESP32 USB", "ESP32 按键", "ESP32 EN", "ESP32 天线", "ESP32 屏蔽",
+                  "继电器端子", "继电器指示", "继电器光耦", "OLED FPC", "OLED 排针",
+                  "OLED 驱动", "传感器铜探头", "传感器排针", "DHT11 格栅",
+                  "水泵进水", "水泵出水", "水体", "浮子", "叶片", "主茎")
 
 d = {}
 for m, ck, nm in BA.items:
+    if (nm or "").startswith(EXCLUDE_PREFIX):
+        continue
     d.setdefault(nm, []).append(m)
+TARGETS = list(d.keys())
 
 
 def sample(points, step=1.2):

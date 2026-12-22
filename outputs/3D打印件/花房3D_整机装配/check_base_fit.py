@@ -11,11 +11,25 @@ import sys
 import numpy as np
 import trimesh
 
-sys.path.insert(0, ".")
+import os, importlib.util
+_HERE = os.path.dirname(os.path.abspath(__file__))          # [AR42] 用 __file__ 定位，任意 CWD 可跑
+sys.path.insert(0, _HERE)
 import build_assembly as BA
 
-BASE = "../花房3D_整机底盘/STL/06a_base_left_v1.stl"
-BASE_R = "../花房3D_整机底盘/STL/06b_base_right_v1.stl"
+BASE = os.path.join(_HERE, "..", "花房3D_整机底盘", "STL", "06a_base_left_v1.stl")
+BASE_R = os.path.join(_HERE, "..", "花房3D_整机底盘", "STL", "06b_base_right_v1.stl")
+
+# [AR42] 槽心从建模参数表派生，不再手抄（原 07 槽写死旧坐标 (-45,-67)，
+# 恰落在继电器槽空腔里假通过；AR36 重排后真槽在 (-40,0)/(-120,0)）
+_spec = importlib.util.spec_from_file_location("base_2pc_models",
+        os.path.join(_HERE, "..", "花房3D_整机底盘", "base_2pc_models.py"))
+_bm = importlib.util.module_from_spec(_spec)
+sys.path.insert(0, os.path.join(_HERE, "..", "花房3D_整机底盘"))
+try:
+    _spec.loader.exec_module(_bm)
+finally:
+    sys.path.pop(0)
+FIT = {r[0]: (float(r[1]), float(r[2])) for r in _bm.P.get("fits", []) + _bm.P.get("fits_taper", [])}
 PT = 8.0
 
 plate_l = trimesh.load(BASE)
@@ -118,10 +132,11 @@ def in_solid(x, y, z, a=1.0):
 
 
 checks = [
-    ("LED 模块嵌槽 @(-14,84)",               not in_solid(-14, 84, 7.0), "z=7 处应是空(槽)"),
-    ("LED 槽底仍是实体 @(-14,84)",            in_solid(-14, 84, 5.8), "z=5.8 处应是实体(槽底 6.4)"),
-    ("07 嵌槽 @(-45,-67)",                   not in_solid(-45, -67, 5.0), "z=5 处应是空(槽)"),
-    ("04 嵌槽 @(-45,84)",                    not in_solid(-45, 84, 6.0), "z=6 处应是空(槽)"),
+    ("LED 模块嵌槽 (派生自建模表)",           not in_solid(*FIT["LED 模块"], 7.0), "z=7 处应是空(槽)"),
+    ("LED 槽底仍是实体",                      in_solid(*FIT["LED 模块"], 5.8), "z=5.8 处应是实体(槽底 6.4)"),
+    ("07 嵌槽 (派生自建模表)",                not in_solid(*FIT["07 DHT"], 5.0), "z=5 处应是空(槽)"),
+    ("11 嵌槽 (派生自建模表)",                not in_solid(*FIT["11 光敏"], 5.0), "z=5 处应是空(槽)"),
+    ("04 嵌槽 (派生自建模表)",                not in_solid(*FIT["04 屏架"], 6.0), "z=6 处应是空(槽)"),
     ("ESP32 空槽已删除 @(-130,98)",            in_solid(-130, 98, 5.5), "z=5.5 处应已是实体（原空槽区域，现已被花盆槽外占用）"),
     ("面包板槽仍在 @(-140,-55)",               not in_solid(-140, -55, 5.5), "z=5.5 处应是空(槽)"),
     ("继电器槽 @(-48,-68)",                  not in_solid(-48, -68, 5.5), "z=5.5 处应是空(槽)"),
@@ -145,3 +160,4 @@ if fails:
 else:
     print("全部通过：落座高度、零干涉、槽孔特征一致")
 print("=" * 84)
+sys.exit(1 if fails else 0)                              # [AR42] 失败必须非零退出，CI/链式调用才拦得住

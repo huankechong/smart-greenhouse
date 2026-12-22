@@ -36,8 +36,10 @@ def md5(p):
     return h.hexdigest()
 
 def blob_md5(f):
-    b = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True).stdout
-    return hashlib.md5(b).hexdigest()
+    r = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True)
+    if r.returncode != 0:                       # [AR42] 原不查返回码：git 异常时空字节 md5 会把目标误判"需同步"再写成 0 字节
+        raise RuntimeError(f"git show 失败: {f} ({r.stderr.decode('utf-8', 'ignore')[:80]})")
+    return hashlib.md5(r.stdout).hexdigest()
 
 files = git_files()
 mapping = {f: to_e(f) for f in files}
@@ -59,9 +61,11 @@ if DRY:
 
 import shutil
 for f, e in todo:
+    r = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True)
+    if r.returncode != 0 or not r.stdout:       # [AR42] 失败/空 blob 拒写，防把 E 盘文件覆盖成 0 字节
+        print("  !! 跳过（git show 失败或空）:", f); continue
     os.makedirs(os.path.dirname(e), exist_ok=True)
-    blob = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True).stdout
-    with open(e, "wb") as out: out.write(blob)
+    with open(e, "wb") as out: out.write(r.stdout)
 
 # ── 自动复验 ──────────────────────────────────────────────
 bad = [f for f, e in mapped.items() if not os.path.exists(e) or md5(e) != blob_md5(f)]

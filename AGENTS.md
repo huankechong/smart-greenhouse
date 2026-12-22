@@ -15,7 +15,7 @@
 
 | 规则 | 具体做法 |
 |---|---|
-| **审计修 bug 必写报告** | `docs/审计报告/（AR序号_项目名_日期.md）`，序号项目内递增（**已到 AR41，下一个 AR42**；AR01–AR09 已归档 `docs/审计报告/archive/`）。**完整清单与各报告摘要 → `docs/index.md` §三**（含被推翻/回退项的演进链） |
+| **审计修 bug 必写报告** | `docs/审计报告/（AR序号_项目名_日期.md）`，序号项目内递增（**已到 AR42，下一个 AR43**；AR01–AR09 已归档 `docs/审计报告/archive/`）。**完整清单与各报告摘要 → `docs/index.md` §三**（含被推翻/回退项的演进链） |
 | **改动后同步 E 盘** | `E:\Documents\BU\第一学期\Introduction to Project Work\花房项目\`，cp 完必须 `ls` 验证。**删除也要镜像**——此前只加不删，E 盘积压过 6 个仓库已删的僵尸文件（2026-11-24 清理）。E 盘按人类可读名分桶，对照表见「E 盘分桶对照」 |
 | **删/移文件先问** | 包括"已被取代"的 STL——先标注"勿打印"，等领导明确说要删再删 |
 | **大文档整份重建** | 多处改动时重写源文件再落盘，不要逐处 find/replace（换行符 CRLF/LF 和中文路径会坑你） |
@@ -42,7 +42,7 @@
 
 ```bash
 PY="C:/Users/junbo/.workbuddy/binaries/python/envs/default/Scripts/python.exe"
-NODE="C:/Users/junbo/.workbuddy/binaries/node/versions/22.22.2-6/node.exe"
+NODE="C:/Users/junbo/.workbuddy/binaries/node/versions/current/node.exe"   # 用 current 别名，版本号升级不失效
 # 依赖：trimesh manifold3d numpy matplotlib scipy networkx rtree shapely
 # （旧 HTML 验证命令 verify_html.js 已随展示管线退役删除）
 ```
@@ -134,7 +134,7 @@ gh pr create --base main --head <branch> --title "<标题>" --body "<要点>"
 - 3D：**10 个生产 STL 全部打印完成**。现行整机展示只在 `outputs/3D打印件/整机场景/`。
 - 固件：**v1.9**，参数见 §4；实机全通道验证通过（11-22 复验）。
 - 48h 测试：**已执行并导出全量**——口径是"累计约 68h、跨 3 次重启、最长单段连续 53.12h"，**不可说"连续 68h"**（AR40 裁定）。数字出处 → `docs/报告素材/口径统一表_2026-11-23.md`，结论 → AR39。
-- 报告：仓库内实验报告已删除（2026-11-22），git 可恢复（b07827e）；模板原件在领导 Downloads。
+- 报告：**终版已入库** `docs/报告/`（PR #56，2026-11-27 提交；docx+PDF 同版 22 页）。11-22 曾删旧版（b07827e 可追溯），PR #56 重新合入终版。
 - 进度详情 → `README.md` §一 + `docs/花房项目_AI工作交接文档_2026-10-18.md`（头部 changelog）+ `docs/工作日志/`。
 
 

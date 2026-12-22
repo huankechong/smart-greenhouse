@@ -8,7 +8,7 @@
 
 用法：  python check_clearance.py
 """
-import os
+import os, sys
 import numpy as np
 import trimesh
 
@@ -84,17 +84,22 @@ def _solid(m, x, y, z, s=0.12):
     return v / s ** 3 > 0.5
 
 
-def pocket_halfwidth(base_path, cx, cy, z, axis, step=0.02, limit=30.0):
-    """从槽心沿 +axis 扫，碰到实体即停 → 返回半宽"""
+def _halfwidth_one(base_path, cx, cy, z, axis, sign, step=0.02, limit=30.0):
     m = load(base_path)
     r = 0.0
     while r < limit:
         r += step
-        x = cx + (r if axis == "x" else 0)
-        y = cy + (r if axis == "y" else 0)
+        x = cx + (sign * r if axis == "x" else 0)
+        y = cy + (sign * r if axis == "y" else 0)
         if _solid(m, x, y, z):
             return r - step
     return 0.0
+
+
+def pocket_halfwidth(base_path, cx, cy, z, axis, step=0.02, limit=30.0):
+    """[AR42] 双向扫取较小半宽：原只扫 + 向，槽偏心/不对称时负向干涉漏检"""
+    return min(_halfwidth_one(base_path, cx, cy, z, axis, +1, step, limit),
+               _halfwidth_one(base_path, cx, cy, z, axis, -1, step, limit))
 
 
 def pocket_floor(base_path, cx, cy, ztop=7.9):
@@ -111,16 +116,23 @@ def pocket_floor(base_path, cx, cy, ztop=7.9):
     return z
 
 
-print("%-9s %-18s %-18s %-12s %-10s %s" % ("件", "槽开口(X×Y)", "件底座(X×Y)", "单边间隙", "槽底/落座", "判定"))
+_fails = []
+print("%-9s %-18s %-18s %-12s %-10s %s" % ("件", "槽开口(X×Y)", "件底座(X×Y)", "分轴间隙", "槽底/落座", "判定"))
 print("-" * 94)
 for name, (pp, bp, cx, cy, seat) in PARTS.items():
     px, py = part_xy(os.path.join(ROOT, pp), seat)
     hx = pocket_halfwidth(bp, cx, cy, seat + 0.3, "x")
     hy = pocket_halfwidth(bp, cx, cy, seat + 0.3, "y")
     floor = pocket_floor(bp, cx, cy)
-    gap = ((2 * hx - px) / 2 + (2 * hy - py) / 2) / 2
+    gap_x = (2 * hx - px) / 2                       # [AR42] 分轴判：原取 X/Y 均值，
+    gap_y = (2 * hy - py) / 2                       #   X 松 +0.5 能掩盖 Y 干涉 −0.3 仍判 OK
     dz = seat - floor
-    ok = "OK" if (gap > 0.02 and abs(dz) < 0.5) else "!! 检查"
+    good = gap_x > 0.02 and gap_y > 0.02 and abs(dz) < 0.5
+    ok = "OK" if good else "!! 检查"
+    if not good:
+        _fails.append(name)
     print("%-9s %-18s %-18s %-12s %-10s %s" % (
         name, "%.1f × %.1f" % (2 * hx, 2 * hy), "%.1f × %.1f" % (px, py),
-        "%+.2f mm" % gap, "%.1f / %.1f" % (floor, seat), ok))
+        "X%+.2f/Y%+.2f" % (gap_x, gap_y), "%.1f / %.1f" % (floor, seat), ok))
+
+sys.exit(1 if _fails else 0)                          # [AR42] 失败非零退出

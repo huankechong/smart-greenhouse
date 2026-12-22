@@ -23,7 +23,9 @@ v1 的问题：长斜臂 46mm 埋进土里 35mm —— 必须先卡盆沿再填�
 打印朝向：两条腿落地（z_min=0），腿往上接夹板柱 —— 全垂直壁，免支撑。
 """
 
-import os
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "花房3D_整机装配"))
+import dims as _D   # [AR42] 实物尺寸唯一真相源
 import json
 import numpy as np
 import trimesh
@@ -90,10 +92,10 @@ P = {
     "fin_sides": (-1,),      # -1 = −Y 侧（2026-11-10 20:46 领导说加反了，翻到另一边）     # 感湿窗 + 接线端开口（2026-11-10 领导定：要裸露版，板面直接接触土壤）       # 槽厚 [AR28: 1.4→1.8。板 1.5~1.6，单边 0.1 间隙是 FDM 可打印下限；原 1.4 打成死缝]
     "slot_len": 81.0,        # 槽长 [AR28: 46→81 = 柱总高 71 + 上下各 5，贯通用]
     # ---------- 板（仅用于装配示意，不打印；尺寸 2026-10-19 领导手绘图实测）----------
-    "board_w": 23.0,         # [实测] 头部宽 23
+    "board_w": _D.BOARD_W,   # [AR42] 从 dims 派生
     "board_probe_w": 13.5,   # [实测] 探针段宽 13.5（手绘图③；商品图①标 15 以手绘为准）
-    "board_t": 1.5,          # [实测 10-19] PCB 厚 1.5
-    "board_len": 87.0,       # [实测] 含尖头总长 87
+    "board_t": _D.BOARD_T,   # [AR42] 从 dims 派生
+    "board_len": _D.BOARD_LEN,  # [AR42] 从 dims 派生
     "board_head_len": 15.0,  # [实测] 头段（23宽）轴向长 15 —— 硬约束：槽内过盈夹持段须 ≥10 即可（现夹持体 27 深，头段+过渡段全程在槽内，宽度 23<23.6 全程容纳）
     "board_trans_len": 13.5, # [实测] 收窄过渡段长 13.5（23→13.5 宽线性过渡）
     "board_tip_len": 10.5,   # [实测] 尖头段长 10.5
@@ -206,8 +208,10 @@ def build(p=P):
     # ② 接线端开口：把 +Y 侧壁在接线端那 16mm 开掉，杜邦头/线可以朝盆外弯出。
     if p.get("open_window", True):
         wx, peak = p.get("win_w", 17.0) / 2, p.get("win_peak", 5.0)
+        # [AR42] Y 区间必须加 col_y 偏移（柱心在 col_y=-2）：原漏加，-Y 侧留 2mm 未切穿的墙，
+        # 违背 AR35"开穿两侧、板面直触土壤"。±1 越量保证切穿。
         win = prism_xz([(-wx, -33.0), (wx, -33.0), (wx, peak - wx), (0.0, peak), (-wx, peak - wx)],
-                       -p["col_d"] / 2, p["col_d"] / 2)
+                       p["col_y"] - p["col_d"] / 2 - 1.0, p["col_y"] + p["col_d"] / 2 + 1.0)
         body = cut(body, [win])
         if p.get("term_open", True):
             # 2026-11-10 20:42 领导：顶部那条横条也删掉，顶面成"凹"字 → 全深度切穿

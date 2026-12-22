@@ -56,3 +56,14 @@ __pycache__/
 # svg_to_pptx 每次导出自动备份 SVG（output/ 曾因此长到 161MB）
 docs/答辩演示_v2/deck_src/*/backup/
 docs/答辩演示_v2/deck_src/*/exports/
+
+# AR42 隐私：含个人学号/手机号的交付物只留本机与 E 盘私档，不入公开仓库
+docs/报告/*.docx
+docs/报告/*.pdf
+outputs/素材/邮件成品/*.pdf
+outputs/素材/邮件成品/*.docx
+# AR42 编译产物含凭据明文
+*.bin
+*.elf
+*.merged.bin
+docs/答辩演示_v2/_归档旧稿/*.pdf

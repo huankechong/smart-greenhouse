@@ -6,8 +6,9 @@ soil_calibrate.py —— W1 土壤传感器标定助手（PC 端）
 做什么：
   1. 扫描并连接 ESP32 的串口（CH340 → 通常 COM3/COM5…）
   2. 分两阶段采集 raw 读数：
-       阶段 A「干」：探针完全离开土/水（拿在手里或插在干杯底）
-       阶段 B「湿」：探针插进一杯水里（完全浸没到标记线以上）
+       阶段 A「干」：探针插进【真正烘干/晾干透的土】（⚠️ 严禁悬空测——空气比任何土都干，
+                    悬空值会让真干土读 40% 永不浇水，11-19 已踩坑）
+       阶段 B「湿」：探针完全浸没水中（到标记线以上）
   3. 剔除异常值后取中位数，算出 SOIL_RAW_DRY / SOIL_RAW_WET
   4. 可选 --write：直接把两个常量回写进主程序 GreenHouse_v1.ino
   5. 打印一份可粘贴进报告的「标定记录」
@@ -37,8 +38,8 @@ except ImportError:
 
 # 项目根：脚本在 outputs/代码/花房代码/tools/ 下，往上三层是仓库根
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parents[2]
-MAIN_INO = PROJECT_ROOT / "outputs" / "花房代码" / "GreenHouse_v1" / "GreenHouse_v1.ino"
+PROJECT_ROOT = SCRIPT_DIR.parents[3]   # [AR42] tools→花房代码→代码→outputs→仓库根 = 4 层；原 [2] 只到 outputs/代码
+MAIN_INO = PROJECT_ROOT / "outputs" / "代码" / "花房代码" / "GreenHouse_v1" / "GreenHouse_v1.ino"   # [AR42] 原漏"代码"层
 
 BAUD = 115200
 
@@ -125,6 +126,7 @@ class SoilReader:
         return vals
 
     def sample_stage(self, label, seconds):
+        self.ser.reset_input_buffer()   # [AR42] 等回车期间固件持续 10Hz 输出，OS 缓冲积压的是上一状态样本；不清会拉偏中位数
         if self.verbose:
             print(f"  采集中…（{seconds}s，请保持当前状态）")
         vals = self._drain(seconds)
@@ -203,7 +205,7 @@ def print_report(dry_s, wet_s, dry_v, wet_v, span, verdict, note):
     print(line)
     print(f"  引脚：GPIO34 (ADC1_CH6)   供电：3.3V   波特率：{BAUD}")
     print()
-    print("  【干态】探针离开土/水")
+    print("  【干态】探针插进真干土（严禁悬空）")
     if dry_s:
         print(f"    样本 {dry_s['n']} 个（剔除后 {dry_s['n_kept']}）"
               f"  中位数 {dry_s['median']}  均值 {dry_s['mean']}"
@@ -273,7 +275,7 @@ def main():
     try:
         # ---- 阶段 A：干态 ----
         print("  【第 1 步 / 干态】")
-        print("  把土壤探针完全离开土和水面（拿在手里，或插进干杯底）。")
+        print("  把探针插进真正烘干/晾干透的土里（严禁悬空——空气端点会让真干土读 40% 永不浇水）。")
         input("  准备好后按回车开始采集…")
         dry_vals = reader.sample_stage("干", args.dry_seconds)
 
@@ -320,7 +322,7 @@ def main():
         print(f"  {msg}")
         print()
         print("  改完后必须重新编译再烧录，否则跑的还是旧标定值：")
-        print(r'    outputs\.tools\arduino-cli\arduino-cli.exe compile --fqbn esp32:esp32:esp32 "outputs\花房代码\GreenHouse_v1"')
+        print(r'    outputs\.tools\arduino-cli\arduino-cli.exe compile --fqbn esp32:esp32:esp32 "outputs\代码\花房代码\GreenHouse_v1"')
         print()
     elif args.write:
         print("  数据未通过自检，未回写主程序（避免把错误标定值写进去）。")
